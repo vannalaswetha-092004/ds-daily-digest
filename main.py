@@ -9,7 +9,7 @@ GMAIL_PASS = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
 QUIZ_BASE_URL = os.environ["QUIZ_BASE_URL"].strip().rstrip("/")
 
 # Paste your Google Form link here for public registrations
-REGISTER_FORM_URL = "https://forms.gle/your-form-link-here"
+REGISTER_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeL71KmJmNjGmbmlqgbPIvK0Q4cNxTkiiz_ogJece1R3nbT2g/viewform?usp=publish-editor"
 
 # 1. Pick today's day number, topics, level, and scaling quiz counts
 START_DATE = datetime.date(2026, 12, 30)
