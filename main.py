@@ -104,6 +104,7 @@ Return ONLY valid JSON with this exact structure:
   "quiz": [
     {{
       "tag": "Today's Topic / Past Revision / Code Challenge",
+      "skill": "Short skill name (e.g., Data Basics, Excel, SQL, Python, NumPy, Pandas, EDA, Statistics, ML, Deep Learning)",
       "question": "Clear conceptual, scenario, or code question",
       "code": "Optional short Python/SQL snippet if it's a code question, else empty string ''",
       "options": ["Option A", "Option B", "Option C", "Option D"],
