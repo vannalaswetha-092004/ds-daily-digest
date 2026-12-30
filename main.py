@@ -203,3 +203,352 @@ portal_html = f"""<!DOCTYPE html>
   .stat-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }}
   .stat-card {{ background: #eff6ff; padding: 16px; border-radius: 10px; text-align: center; border: 1px solid #bfdbfe; }}
   .stat-num {{ font-size: 1.6rem; font-weight: 800; color: var(--primary); }}
+  .skill-row {{ margin-bottom: 12px; }}
+  .skill-head {{ display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }}
+  .bar-bg {{ background: #e2e8f0; height: 10px; border-radius: 99px; overflow: hidden; }}
+  .bar-fill {{ height: 100%; border-radius: 99px; }}
+  .strong {{ background: #16a34a; }}
+  .mid {{ background: #f59e0b; }}
+  .weak {{ background: #dc2626; }}
+  table {{ width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }}
+  th, td {{ text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 id="page-title"></h1>
+    <p id="page-sub"></p>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div id="lesson-view" class="card"></div>
+  <div id="practice-view" class="card hidden"></div>
+  <div id="quiz-view" class="card hidden"></div>
+  <div id="dash-view" class="card hidden"></div>
+</div>
+<script>
+const DATA = {safe_json};
+document.getElementById("page-title").textContent = DATA.day_title + " (" + DATA.date + ")";
+document.getElementById("page-sub").textContent = DATA.level + " • 3 Topics • Mini-Project • " + DATA.quiz.length + "-Min Timed Quiz";
+
+const tabsEl = document.getElementById("tabs");
+const lessonView = document.getElementById("lesson-view");
+const practiceView = document.getElementById("practice-view");
+const quizView = document.getElementById("quiz-view");
+const dashView = document.getElementById("dash-view");
+
+DATA.lessons.forEach((l, i) => {{
+  const b = document.createElement("button");
+  b.className = "tab-btn" + (i === 0 ? " active" : "");
+  b.textContent = "Topic " + (i + 1);
+  b.onclick = () => showLesson(i, b);
+  tabsEl.appendChild(b);
+}});
+
+const pracTab = document.createElement("button");
+pracTab.className = "tab-btn";
+pracTab.textContent = "Precautions & Project";
+pracTab.onclick = () => showPractice(pracTab);
+tabsEl.appendChild(pracTab);
+
+const quizTab = document.createElement("button");
+quizTab.className = "tab-btn";
+quizTab.textContent = "Timed Quiz (" + DATA.quiz.length + " Qs)";
+quizTab.onclick = () => showQuizIntro(quizTab);
+tabsEl.appendChild(quizTab);
+
+const dashTab = document.createElement("button");
+dashTab.className = "tab-btn";
+dashTab.textContent = "My Dashboard";
+dashTab.onclick = () => showDashboard(dashTab);
+tabsEl.appendChild(dashTab);
+
+function setActive(btn) {{
+  document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+}}
+
+function hideAll() {{
+  clearInterval(timerId);
+  lessonView.classList.add("hidden");
+  practiceView.classList.add("hidden");
+  quizView.classList.add("hidden");
+  dashView.classList.add("hidden");
+}}
+
+function escapeHtml(s) {{
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}}
+
+function getStats() {{
+  try {{
+    return JSON.parse(localStorage.getItem("ds_portal_stats_v1")) || {{ history: [], skills: {{}} }};
+  }} catch {{
+    return {{ history: [], skills: {{}} }};
+  }}
+}}
+
+function saveAttempt(scoreVal, totalVal, sessionSkills) {{
+  const stats = getStats();
+  stats.history.unshift({{
+    date: DATA.date,
+    day: DATA.day_title,
+    score: scoreVal,
+    total: totalVal,
+    pct: Math.round((scoreVal / totalVal) * 100)
+  }});
+  Object.keys(sessionSkills).forEach(sk => {{
+    if (!stats.skills[sk]) stats.skills[sk] = {{ correct: 0, total: 0 }};
+    stats.skills[sk].correct += sessionSkills[sk].correct;
+    stats.skills[sk].total += sessionSkills[sk].total;
+  }});
+  localStorage.setItem("ds_portal_stats_v1", JSON.stringify(stats));
+}}
+
+function showDashboard(btn) {{
+  hideAll();
+  if (btn) setActive(btn);
+  dashView.classList.remove("hidden");
+  const stats = getStats();
+  const totalSessions = stats.history.length;
+  const totalQs = stats.history.reduce((a, h) => a + h.total, 0);
+  const totalCorrect = stats.history.reduce((a, h) => a + h.score, 0);
+  const avgPct = totalQs ? Math.round((totalCorrect / totalQs) * 100) : 0;
+
+  const skillEntries = Object.entries(stats.skills).map(([name, s]) => ({{
+    name,
+    correct: s.correct,
+    total: s.total,
+    pct: Math.round((s.correct / s.total) * 100)
+  }})).sort((a, b) => a.pct - b.pct);
+
+  const weakSkills = skillEntries.filter(s => s.pct < 60);
+  const strongSkills = skillEntries.filter(s => s.pct >= 75);
+
+  const skillBars = skillEntries.length ? skillEntries.map(s => {{
+    const cls = s.pct >= 75 ? "strong" : (s.pct >= 60 ? "mid" : "weak");
+    return `<div class="skill-row">
+      <div class="skill-head"><span>${{s.name}}</span><span>${{s.pct}}% (${{s.correct}}/${{s.total}})</span></div>
+      <div class="bar-bg"><div class="bar-fill ${{cls}}" style="width:${{s.pct}}%"></div></div>
+    </div>`;
+  }}).join("") : "<p>Complete your first timed quiz to see your skill breakdown here!</p>";
+
+  const histRows = stats.history.slice(0, 10).map(h =>
+    `<tr><td>${{h.date}}</td><td>${{h.day}}</td><td><strong>${{h.score}}/${{h.total}}</strong> (${{h.pct}}%)</td></tr>`
+  ).join("");
+
+  dashView.innerHTML = `
+    <h2>My Learning & Grip Dashboard</h2>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">${{totalSessions}}</div><div>Quizzes Completed</div></div>
+      <div class="stat-card"><div class="stat-num">${{avgPct}}%</div><div>Overall Grip</div></div>
+      <div class="stat-card"><div class="stat-num">${{totalQs}}</div><div>Questions Solved</div></div>
+    </div>
+    <h3>Strengths & Weaknesses</h3>
+    <p><strong>Strong Areas (75%+):</strong> ${{strongSkills.length ? strongSkills.map(s => s.name).join(", ") : "Keep practicing to build strong areas!"}}</p>
+    <p><strong>Needs Revision (&lt;60%):</strong> ${{weakSkills.length ? weakSkills.map(s => s.name).join(", ") : "No weak areas detected yet!"}}</p>
+    <div style="margin-top:14px;">${{skillBars}}</div>
+    <h3>Recent Quiz History</h3>
+    ${{histRows ? `<table><tr><th>Date</th><th>Session</th><th>Score</th></tr>${{histRows}}</table>` : "<p>No attempts recorded yet.</p>"}}
+    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="action-btn" onclick="exportStats()">Export Progress (JSON)</button>
+      <button class="action-btn" style="background:#64748b;" onclick="if(confirm('Reset all dashboard stats?')){{localStorage.removeItem('ds_portal_stats_v1'); showDashboard();}}">Reset Stats</button>
+    </div>
+  `;
+}}
+
+function exportStats() {{
+  const blob = new Blob([localStorage.getItem("ds_portal_stats_v1") || "{{}}"], {{ type: "application/json" }});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ds_learning_progress.json";
+  a.click();
+}}
+
+function showLesson(idx, btn) {{
+  hideAll();
+  if (btn) setActive(btn);
+  lessonView.classList.remove("hidden");
+  const l = DATA.lessons[idx];
+  const yt = l.youtube_recommendation || {{}};
+  const nextIdx = idx + 1;
+  const nextLabel = idx < DATA.lessons.length - 1 ? `Next: Topic ${{idx+2}} &rarr;` : `Next: Precautions & Mini-Project &rarr;`;
+
+  lessonView.innerHTML = `
+    <span class="badge">Topic ${{idx+1}} of ${{DATA.lessons.length}}</span>
+    <h2>${{l.topic}}</h2>
+    <h3>Concept & Intuition (From Scratch)</h3>
+    <div>${{l.intuition}}</div>
+    ${{l.illustration_svg ? `<h3>Visual Illustration</h3><div class="svg-box">${{l.illustration_svg}}</div>` : ""}}
+    <h3>When to Use What (Real-World Use Cases)</h3>
+    <div>${{l.when_to_use}}</div>
+    <h3>Code / Example in Practice</h3>
+    <pre><code>${{escapeHtml(l.code_example)}}</code></pre>
+    ${{yt.url ? `
+      <div class="yt-box">
+        <div>
+          <strong>Recommended Video:</strong> ${{yt.title || l.topic}}<br>
+          <span style="font-size:0.85rem;color:#64748b;">Channel: ${{yt.channel || "Top Data Educators"}}</span>
+        </div>
+        <a class="yt-btn" href="${{yt.url}}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+      </div>` : ""}}
+    <h3>Key Takeaways</h3>
+    <ul>${{l.key_takeaways.map(t => `<li>${{t}}</li>`).join("")}}</ul>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{nextIdx}}].click()">${{nextLabel}}</button>
+  `;
+}}
+
+function showPractice(btn) {{
+  hideAll();
+  if (btn) setActive(btn);
+  practiceView.classList.remove("hidden");
+  const mp = DATA.mini_project || {{}};
+  practiceView.innerHTML = `
+    <h2>Zero-Experience Guide & Mini-Project</h2>
+    <div class="warn-box">
+      <h3 style="margin-top:0;color:#b45309;">Precautions for Beginners (Zero Practical Experience)</h3>
+      <ul>${{(DATA.beginner_precautions || []).map(p => `<li>${{p}}</li>`).join("")}}</ul>
+    </div>
+    <div class="proj-box">
+      <h3 style="margin-top:0;color:#15803d;">Today's Hands-On Mini-Project: ${{mp.title || ""}}</h3>
+      <p><strong>Goal:</strong> ${{mp.goal || ""}}</p>
+      <ol>${{(mp.steps || []).map(s => `<li>${{s}}</li>`).join("")}}</ol>
+    </div>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{DATA.lessons.length + 1}}].click()">Start Timed Quiz &rarr;</button>
+  `;
+}}
+
+let qIdx = 0, score = 0, timeLeft = 60, timerId = null, answered = false, sessionSkills = {{}};
+
+function showQuizIntro(btn) {{
+  hideAll();
+  if (btn) setActive(btn);
+  quizView.classList.remove("hidden");
+  quizView.innerHTML = `
+    <h2>Cumulative Timed Quiz (${{DATA.quiz.length}} Questions / ${{DATA.quiz.length}} Minutes)</h2>
+    <p>Covers today's 3 topics plus spaced-repetition revision from past days. Your results will automatically update your Dashboard.</p>
+    <p><strong>Timer:</strong> 60 seconds per question.</p>
+    <button class="action-btn" onclick="startQuiz()">Start Quiz Now</button>
+  `;
+}}
+
+function startQuiz() {{
+  qIdx = 0; score = 0; sessionSkills = {{}};
+  renderQuestion();
+}}
+
+function renderQuestion() {{
+  clearInterval(timerId);
+  if (qIdx >= DATA.quiz.length) {{
+    saveAttempt(score, DATA.quiz.length, sessionSkills);
+    quizView.innerHTML = `
+      <h2>Quiz Complete!</h2>
+      <p style="font-size:1.3rem;font-weight:700;">Your Score: ${{score}} / ${{DATA.quiz.length}} (${{Math.round(score/DATA.quiz.length*100)}}%)</p>
+      <p>Your progress and skill strengths have been saved to your Dashboard.</p>
+      <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{DATA.lessons.length + 2}}].click()">View My Dashboard &rarr;</button>
+      <button class="action-btn" style="background:#64748b;margin-left:8px;" onclick="startQuiz()">Retake Quiz</button>
+    `;
+    return;
+  }}
+  answered = false;
+  timeLeft = 60;
+  const q = DATA.quiz[qIdx];
+  quizView.innerHTML = `
+    <div id="tbar" class="timer-bar">
+      <span>Question ${{qIdx+1}} / ${{DATA.quiz.length}}</span>
+      <span id="tval">Time Left: 60s</span>
+    </div>
+    <span class="badge">${{q.tag}} &bull; ${{q.skill || "General"}}</span>
+    <h3>${{q.question}}</h3>
+    ${{q.code ? `<pre><code>${{escapeHtml(q.code)}}</code></pre>` : ""}}
+    <div id="opts">
+      ${{q.options.map((o, i) => `<button class="opt-btn" onclick="selectOpt(${{i}})">${{o}}</button>`).join("")}}
+    </div>
+    <div id="exp" class="exp-box"></div>
+    <button id="next-q" class="action-btn hidden" onclick="qIdx++; renderQuestion();">
+      ${{qIdx === DATA.quiz.length - 1 ? "Finish & View Score" : "Next Question &rarr;"}}
+    </button>
+  `;
+  timerId = setInterval(() => {{
+    timeLeft--;
+    const tv = document.getElementById("tval");
+    const tb = document.getElementById("tbar");
+    if (tv) tv.textContent = "Time Left: " + timeLeft + "s";
+    if (timeLeft <= 10 && tb) tb.classList.add("timer-danger");
+    if (timeLeft <= 0) {{
+      clearInterval(timerId);
+      selectOpt(-1);
+    }}
+  }}, 1000);
+}}
+
+function selectOpt(chosen) {{
+  if (answered) return;
+  answered = true;
+  clearInterval(timerId);
+  const q = DATA.quiz[qIdx];
+  const sk = q.skill || "General";
+  if (!sessionSkills[sk]) sessionSkills[sk] = {{ correct: 0, total: 0 }};
+  sessionSkills[sk].total++;
+  const btns = document.querySelectorAll(".opt-btn");
+  btns.forEach((b, i) => {{
+    b.disabled = true;
+    if (i === q.answer_index) b.classList.add("correct");
+    else if (i === chosen) b.classList.add("wrong");
+  }});
+  if (chosen === q.answer_index) {{
+    score++;
+    sessionSkills[sk].correct++;
+  }}
+  const exp = document.getElementById("exp");
+  exp.style.display = "block";
+  exp.innerHTML = (chosen === -1 ? "<strong>Time's up!</strong> " : "") + q.explanation;
+  document.getElementById("next-q").classList.remove("hidden");
+}}
+
+showLesson(0);
+</script>
+</body>
+</html>
+"""
+
+os.makedirs("docs", exist_ok=True)
+with open("docs/index.html", "w", encoding="utf-8") as f:
+    f.write(portal_html)
+
+# 5. Send Morning Email
+topics_li = "".join(f"<li>{t}</li>" for t in today_topics)
+news_html = "".join(
+    f"<li><b><a href='{n['link']}'>{n['title']}</a></b><br>{n['takeaway']}</li>"
+    for n in content["news_summary"]
+)
+
+email_html = f"""
+<div style="font-family:sans-serif; max-width:620px; margin:0 auto; color:#0f172a; line-height:1.6;">
+  <h2 style="color:#2563eb;">{day_title} ({today})</h2>
+  <p><b>Level:</b> {level}</p>
+  <p>Good morning! Today's portal is live with <b>3 scratch-to-pro topics</b>, <b>beginner precautions & mini-project</b>, <b>My Dashboard</b>, and a <b>{total_q}-question timed quiz (1 min/question)</b>.</p>
+  <h3>Today's 3 Topics:</h3>
+  <ul>{topics_li}</ul>
+  <div style="margin:22px 0; text-align:center;">
+    <a href="{QUIZ_BASE_URL}/" style="display:inline-block; padding:14px 26px; background:#2563eb; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:16px;">
+      Open Today's Learning & Quiz Portal
+    </a>
+  </div>
+  <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;">
+  <h3>Past 24 Hours Data Science & AI News</h3>
+  <ul>{news_html}</ul>
+</div>
+"""
+
+msg = MIMEMultipart("alternative")
+msg["Subject"] = f"DS Daily Portal ({today}) - {day_title}"
+msg["From"] = GMAIL_USER
+msg["To"] = GMAIL_USER
+msg.attach(MIMEText(email_html, "html"))
+
+with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+    server.login(GMAIL_USER, GMAIL_PASS)
+    server.send_message(msg)
+
+print("Portal built & email sent!")
