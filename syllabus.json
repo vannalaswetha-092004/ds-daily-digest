@@ -1,0 +1,7 @@
+[
+  "Day 1: Data Cleaning, Missing Value Imputation & Outlier Handling",
+  "Day 2: Feature Scaling, Encoding (One-Hot vs Target vs Ordinal) & Feature Selection",
+  "Day 3: Linear vs Logistic Regression - Assumptions & When NOT to Use Them",
+  "Day 4: Decision Trees, Random Forest vs XGBoost vs LightGBM",
+  "Day 5: Imbalanced Datasets & Evaluation Metrics (PR-AUC vs ROC-AUC vs F1)"
+]
