@@ -1,92 +1,202 @@
 [
   {
     "day": 1,
-    "title": "Welcome to Data: Roles & Lifecycle",
+    "level": "Beginner (Data Analyst Foundation)",
+    "title": "What is Data & The Data Analyst Role",
     "topics": [
-      "Data Analyst vs Data Scientist vs Data Engineer: Roles, Tools & Daily Work",
-      "The End-to-End Data Lifecycle: Collection, Cleaning, Analysis, Modeling & Deployment",
-      "Types of Data: Structured vs Unstructured, Qualitative vs Quantitative & Measurement Scales"
+      "What is Data? Structured vs Unstructured Data Explained Simply",
+      "What Does a Data Analyst Actually Do Every Day?",
+      "Data Analyst vs Data Scientist vs Data Engineer: Clear Roadmap"
     ]
   },
   {
     "day": 2,
-    "title": "Thinking in Tables: Databases & SQL Basics",
+    "level": "Beginner (Data Analyst Foundation)",
+    "title": "Thinking Like a Data Analyst",
     "topics": [
-      "Relational Databases: Tables, Primary Keys, Foreign Keys & Schemas",
-      "Core SQL Queries: SELECT, WHERE, ORDER BY, LIMIT & Filtering Logic",
-      "SQL Aggregations: COUNT, SUM, AVG, GROUP BY & HAVING vs WHERE"
+      "Types of Data & Measurement Scales (Numerical, Categorical, Time-Series)",
+      "How to Frame Business Questions Before Touching Data",
+      "Spreadsheets (Excel/Sheets) Basics: Sorting, Filtering, Pivot Tables & VLOOKUP"
     ]
   },
   {
     "day": 3,
-    "title": "Intermediate SQL for Analysts & Scientists",
+    "level": "Beginner (SQL Basics)",
+    "title": "Databases & SQL From Scratch",
     "topics": [
-      "SQL Joins Visually Explained: INNER, LEFT, RIGHT & FULL OUTER JOIN",
-      "Subqueries vs Common Table Expressions (CTEs) for Readable Queries",
-      "Window Functions: ROW_NUMBER, RANK, DENSE_RANK & Running Totals"
+      "What is a Database, Table, Row, Column, Primary Key & Foreign Key?",
+      "Your First SQL Queries: SELECT, FROM, WHERE, ORDER BY & LIMIT",
+      "Summarizing Data in SQL: COUNT, SUM, AVG, MIN, MAX & GROUP BY"
     ]
   },
   {
     "day": 4,
-    "title": "Python from Scratch for Data",
+    "level": "Beginner (SQL Intermediate)",
+    "title": "Combining & Analyzing Tables in SQL",
     "topics": [
-      "Python Basics: Variables, Data Types, Lists, Tuples, Sets & Dictionaries",
-      "Control Flow & Functions: Loops, List Comprehensions & Lambda Functions",
-      "Working with Files (CSV/JSON) & Writing Clean, Reusable Python Scripts"
+      "SQL JOINs Visually Explained: INNER, LEFT, RIGHT & FULL JOIN",
+      "WHERE vs HAVING & Writing Clean Subqueries and CTEs",
+      "Intro to Window Functions: ROW_NUMBER, RANK & Running Totals"
     ]
   },
   {
     "day": 5,
-    "title": "Data Manipulation with NumPy & Pandas",
+    "level": "Beginner (Python From Scratch)",
+    "title": "Python Basics for Data Roles",
     "topics": [
-      "NumPy Arrays: Why Vectorization Beats Python Loops & Broadcasting",
-      "Pandas Foundations: Series, DataFrames, loc/iloc & Conditional Filtering",
-      "Data Cleaning in Pandas: Handling Missing Values, Duplicates & Data Types"
+      "Why Python for Data? Variables, Data Types & Basic Operations",
+      "Python Data Structures: Lists, Tuples, Sets & Dictionaries",
+      "Control Flow & Functions: if/else, Loops & Writing Reusable Functions"
     ]
   },
   {
     "day": 6,
-    "title": "Exploratory Data Analysis (EDA) & Storytelling",
+    "level": "Beginner (NumPy From Scratch)",
+    "title": "What is NumPy & Why Do We Need It?",
     "topics": [
-      "Descriptive Statistics: Mean vs Median, Variance, Standard Deviation & Percentiles",
-      "Choosing the Right Chart: Histograms, Boxplots, Scatter Plots & Heatmaps",
-      "Spotting Outliers, Skewness & Translating Charts into Business Insights"
+      "What is NumPy? Arrays vs Python Lists Explained Simply",
+      "Creating, Indexing, Slicing & Reshaping NumPy Arrays",
+      "Fast Math in NumPy: Element-wise Operations, Broadcasting & Vectorization"
     ]
   },
   {
     "day": 7,
-    "title": "Probability & Statistical Inference",
+    "level": "Beginner (Pandas From Scratch)",
+    "title": "What is Pandas? Working with Tables in Python",
     "topics": [
-      "Probability Basics, Conditional Probability & Bayes' Theorem Intuition",
-      "Key Distributions: Normal, Binomial, Poisson & Central Limit Theorem",
-      "Hypothesis Testing: p-values, Confidence Intervals, Type I & Type II Errors"
+      "What is Pandas? Series & DataFrames Explained Like Excel in Python",
+      "Loading CSV/Excel Files & Inspecting Data (head, info, describe, shape)",
+      "Selecting & Filtering Rows and Columns using loc, iloc & Conditions"
     ]
   },
   {
     "day": 8,
-    "title": "A/B Testing & Experimentation",
+    "level": "Beginner (Data Cleaning)",
+    "title": "Data Cleaning & Handling Missing Values",
     "topics": [
-      "Choosing the Right Test: t-test vs Chi-Square vs ANOVA",
-      "Designing an A/B Test: Control vs Treatment, Sample Size & Power Analysis",
-      "Common A/B Testing Pitfalls: Peeking Problem, Novelty Effect & Simpson's Paradox"
+      "Why Real-World Data is Always Messy: Common Data Quality Issues",
+      "Handling Missing Values (NaN): When to Drop vs When to Fill (Mean/Median/Mode)",
+      "Removing Duplicates, Fixing Data Types & Spotting Basic Outliers"
     ]
   },
   {
     "day": 9,
-    "title": "Machine Learning Foundations",
+    "level": "Intermediate (Pandas Analysis)",
+    "title": "Aggregating & Combining Data in Pandas",
     "topics": [
-      "Supervised vs Unsupervised vs Reinforcement Learning with Real Use Cases",
-      "Train-Validation-Test Split, Cross-Validation & Preventing Data Leakage",
-      "Bias-Variance Tradeoff: Underfitting vs Overfitting Visually Explained"
+      "Grouping & Summarizing Data with Pandas GroupBy & Pivot Tables",
+      "Combining Multiple Datasets: merge, join & concat Explained",
+      "Creating New Columns with apply, map & String/Date Operations"
     ]
   },
   {
     "day": 10,
-    "title": "Feature Engineering & Supervised Models",
+    "level": "Intermediate (Visualization & EDA)",
+    "title": "Exploratory Data Analysis & Data Storytelling",
     "topics": [
-      "Feature Scaling (Standard vs MinMax) & Encoding (One-Hot vs Target Encoding)",
-      "Linear & Logistic Regression: Intuition, Assumptions & Regularization (L1/L2)",
-      "Tree-Based Models: Decision Trees, Random Forest vs XGBoost vs LightGBM"
+      "What is EDA? Step-by-Step Checklist for Any New Dataset",
+      "Choosing the Right Chart (Bar, Line, Histogram, Boxplot, Scatter) in Matplotlib/Seaborn",
+      "How to Turn Charts into Clear Business Insights for Stakeholders"
+    ]
+  },
+  {
+    "day": 11,
+    "level": "Intermediate (Statistics)",
+    "title": "Statistics & Probability From Scratch",
+    "topics": [
+      "Descriptive Stats: Mean vs Median, Variance, Standard Deviation & Percentiles",
+      "Probability Basics, Normal Distribution & Central Limit Theorem Intuition",
+      "Correlation vs Causation: How Analysts Avoid False Conclusions"
+    ]
+  },
+  {
+    "day": 12,
+    "level": "Intermediate (Experimentation)",
+    "title": "Hypothesis Testing & A/B Testing",
+    "topics": [
+      "What is Hypothesis Testing? Null Hypothesis & p-values Explained Simply",
+      "When to Use t-test, Chi-Square Test & ANOVA",
+      "How Companies Run A/B Tests & Common Beginner Mistakes"
+    ]
+  },
+  {
+    "day": 13,
+    "level": "Intermediate (ML Foundations)",
+    "title": "Introduction to Machine Learning",
+    "topics": [
+      "What is Machine Learning? Traditional Programming vs ML Explained Simply",
+      "Supervised vs Unsupervised vs Reinforcement Learning with Everyday Examples",
+      "Train-Test Split, Overfitting vs Underfitting & Data Leakage"
+    ]
+  },
+  {
+    "day": 14,
+    "level": "Intermediate (ML Preprocessing)",
+    "title": "Preparing Data for Machine Learning Models",
+    "topics": [
+      "Feature Scaling: Why Models Need StandardScaler vs MinMaxScaler",
+      "Encoding Categorical Data: One-Hot Encoding vs Label/Ordinal Encoding",
+      "Handling Imbalanced Datasets & Building Scikit-Learn Pipelines"
+    ]
+  },
+  {
+    "day": 15,
+    "level": "Intermediate (Supervised Learning)",
+    "title": "Supervised Learning: Regression Models",
+    "topics": [
+      "Linear Regression From Scratch: Intuition, Line of Best Fit & Assumptions",
+      "Evaluating Regression Models: MAE, MSE, RMSE & R-Squared",
+      "Preventing Overfitting with Ridge (L2) & Lasso (L1) Regularization"
+    ]
+  },
+  {
+    "day": 16,
+    "level": "Intermediate (Supervised Learning)",
+    "title": "Supervised Learning: Classification Models",
+    "topics": [
+      "Logistic Regression: Predicting Probabilities & Classes Explained Simply",
+      "Decision Trees & Random Forest: How Trees Make Decisions",
+      "Classification Metrics: Confusion Matrix, Precision, Recall, F1 & ROC-AUC"
+    ]
+  },
+  {
+    "day": 17,
+    "level": "Advanced (Ensemble ML)",
+    "title": "Boosting Models & Tuning ML",
+    "topics": [
+      "Gradient Boosting Explained: XGBoost vs LightGBM vs CatBoost",
+      "Cross-Validation & Hyperparameter Tuning (GridSearch vs RandomSearch)",
+      "End-to-End ML Project Workflow: From Raw CSV to Saved Model"
+    ]
+  },
+  {
+    "day": 18,
+    "level": "Advanced (Unsupervised Learning)",
+    "title": "Unsupervised Learning: Clustering & PCA",
+    "topics": [
+      "What is Unsupervised Learning? K-Means Clustering Explained Simply",
+      "Hierarchical Clustering, DBSCAN & Finding the Right Number of Clusters",
+      "Dimensionality Reduction & PCA (Principal Component Analysis) Intuition"
+    ]
+  },
+  {
+    "day": 19,
+    "level": "Advanced (Reinforcement Learning)",
+    "title": "Reinforcement Learning From Scratch",
+    "topics": [
+      "What is Reinforcement Learning? Agent, Environment, State, Action & Reward",
+      "Exploration vs Exploitation & Q-Learning Intuition",
+      "Real-World Applications of Reinforcement Learning (Games, Robotics, RecSys)"
+    ]
+  },
+  {
+    "day": 20,
+    "level": "Advanced (Deep Learning)",
+    "title": "Deep Learning & Neural Networks From Scratch",
+    "topics": [
+      "What is Deep Learning? Artificial Neurons, Layers & Weights Explained Simply",
+      "Activation Functions, Loss & Backpropagation Intuition (No Heavy Math)",
+      "Overview of CNNs (Images), RNNs (Sequences) & Transformers (LLMs)"
     ]
   }
 ]
