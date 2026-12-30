@@ -46,6 +46,9 @@ payload = {
     "generationConfig": {"responseMimeType": "application/json"}
 }
 res = requests.post(api_url, json=payload, timeout=60).json()
+if "candidates" not in res:
+    print("GEMINI API ERROR:", res)
+    raise Exception("Gemini API failed - check logs above")
 data = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
 
 # 4. Save interactive HTML quiz to docs/index.html for GitHub Pages
