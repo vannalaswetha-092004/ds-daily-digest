@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1: What is Data & The Data Analyst Role - DS Daily Portal</title>
+<style>
+  :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; line-height: 1.65; }
+  .container { max-width: 900px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.9rem; }
+  .reg-btn { background: #fff; color: #1d4ed8; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab-btn { padding: 10px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .card { background: var(--card); padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  h2 { margin-top: 0; color: #1e293b; font-size: 1.3rem; }
+  h3 { color: var(--primary); font-size: 1.04rem; margin-top: 20px; }
+  .svg-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin: 14px 0; text-align: center; overflow-x: auto; }
+  .svg-box svg { max-width: 100%; height: auto; }
+  .yt-box { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #fef2f2; border: 1px solid #fecaca; padding: 14px 16px; border-radius: 10px; margin: 16px 0; }
+  .yt-btn { display: inline-block; padding: 9px 16px; background: #dc2626; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+  .warn-box { background: #fffbeb; border: 1px solid #fde68a; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+  .proj-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 16px; border-radius: 10px; }
+  .cert-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .cert-link { padding: 8px 14px; background: var(--primary); color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.85rem; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px; }
+  .timer-bar { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 700; }
+  .timer-danger { background: #fee2e2; color: #b91c1c; }
+  .opt-btn { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 2px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.96rem; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .exp-box { background: #f1f5f9; padding: 12px 14px; border-left: 4px solid var(--primary); border-radius: 6px; margin-top: 12px; display: none; }
+  .action-btn { margin-top: 14px; padding: 11px 20px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+  .hidden { display: none; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: #eff6ff; padding: 16px; border-radius: 10px; text-align: center; border: 1px solid #bfdbfe; }
+  .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+  .skill-row { margin-bottom: 12px; }
+  .skill-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+  .bar-bg { background: #e2e8f0; height: 10px; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .strong { background: #16a34a; }
+  .mid { background: #f59e0b; }
+  .weak { background: #dc2626; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 id="page-title"></h1>
+      <p id="page-sub"></p>
+    </div>
+    <a id="reg-link" class="reg-btn" target="_blank" rel="noopener">Register for Daily 5 AM Course</a>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div id="lesson-view" class="card"></div>
+  <div id="practice-view" class="card hidden"></div>
+  <div id="quiz-view" class="card hidden"></div>
+  <div id="dash-view" class="card hidden"></div>
+  <div id="career-view" class="card hidden"></div>
+</div>
+<script>
+const DATA = {"day_title": "Day 1: What is Data & The Data Analyst Role", "level": "Beginner (Data Analyst Foundation)", "date": "2026-12-30", "total_q": 15, "register_url": "https://docs.google.com/forms/d/e/1FAIpQLSeL71KmJmNjGmbmlqgbPIvK0Q4cNxTkiiz_ogJece1R3nbT2g/viewform?usp=publish-editor", "career": {"mnc_certs": [{"name": "Google Data Analytics Professional Certificate", "org": "Google (Coursera)", "best_for": "Data Analyst Foundations (SQL, Spreadsheets, R, Tableau)", "url": "https://www.coursera.org/professional-certificates/google-data-analytics"}, {"name": "Microsoft Certified: Power BI Data Analyst Associate (PL-300)", "org": "Microsoft", "best_for": "Industry-recognized BI & Dashboarding credential", "url": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"}, {"name": "IBM Data Science Professional Certificate", "org": "IBM (Coursera)", "best_for": "Python, SQL, Data Visualization & Intro to ML", "url": "https://www.coursera.org/professional-certificates/ibm-data-science"}, {"name": "AWS Certified Machine Learning - Specialty / AI Practitioner", "org": "Amazon Web Services", "best_for": "Cloud ML & Production Deployment", "url": "https://aws.amazon.com/certification/"}], "forage_sims": [{"name": "Data Visualisation: Empowering Business with Effective Insights", "org": "Tata Group (Forage)", "duration": "3\u20134 Hours (Free)", "url": "https://www.theforage.com/simulations/tata/data-visualisation-p5xo"}, {"name": "Power BI Job Simulation", "org": "PwC Switzerland (Forage)", "duration": "3\u20134 Hours (Free)", "url": "https://www.theforage.com/simulations/pwc-ch/power-bi-cqxg"}, {"name": "Data Science Job Simulation", "org": "BCG X (Forage)", "duration": "4\u20135 Hours (Free)", "url": "https://www.theforage.com/simulations/bcg/data-science-ccxo"}, {"name": "Data Analytics and Visualization Job Simulation", "org": "Accenture North America (Forage)", "duration": "3\u20134 Hours (Free)", "url": "https://www.theforage.com/simulations/accenture-nam/data-analytics-mmlb"}]}, "news_summary": [{"title": "Data Leakage, Explained With an AI That Thinks It\u2019s 1999", "takeaway": "An engaging look at data leakage, showing how old data habits can compromise modern AI models.", "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNVJBek5tcDFkanNHbTV2RE41ZHg2allXWDFFWFhmcUxoTFVBYVFGQ3p2WFFJWV9XaUpyRWVDZ2Y1aEEzQkpBZmNvTmtVRkoxNHE3Ykd6NzVnNnJzUWhMOWNMR0gtS2RTb21td1owUEQ3dG4zdXdYbURDX0lfWG5oYV92WE1BNEZmcFhVSlA0Nkt2WHE3S3VwNkZtSUo2VzY5WjVxN2dR?oc=5"}, {"title": "NTU CCDS 2026 Rankings: No. 1 for AI, Top 10 in Computer Science", "takeaway": "Global academic rankings highlight a surging focus on AI, machine learning, and computer science proficiency.", "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSktYZ3E2eV9MY1prS0dJaEN1ZEhNNFlvOG1mZTNXekFfOS1IcHFodEtNa1Bzb2hVdFJmVWl2ZFJQR3BjN2RvNnBnM0xSRWNoV1lKeE5BNVpValBzXzBRVmpfanowMnBUeVpIV2ZSWHZuclQtY1dOWEZGU3BhZmZqRVB3MGpjWWJJYzNUYkZhS2syd1o5N3pkbWFRWFVwZzZBRFNTcg?oc=5"}, {"title": "AI and machine learning emerge as top learning priorities for executive education alumni", "takeaway": "Professionals across industries are urgently prioritizing data and AI fundamentals to stay relevant.", "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOeHNlbERXeW9Wc253V2NobVJLNGQ0UDlCQTdPc2NOclM3Y3BHODJrRFk2TDN6RXdxQ0x5OTlUQktuWnpzV3Q2QUpOSVY0Mnc1Q3JYeUx0Z09aRUlKNk5SYlFDcTM0QTBPNk00blNBelNRblU1cHkzWHJVMUttOGk3cmdTQm8ybWVWX1pYclQxcThTZUk4d25Qb3A0VlR2YlVtRUhpVzVlNnVuLU4yNWdydHlJLXnoWVdIdDZQalZEU0RLbU1sV0FOVHI3amUwaFZlU1JlSW53QjTSAd4BQVVfeXFMTS0zbjJoVnBCX2pQdlFtc0J5Yno2OEtRS3NoTVhDdTF1TTdXaS1aLVI3cVB3UmtwY2g4T2x2RkVBNFpfcWNwSGZNRXR4ZkdTNEEzYUdkTXhqX19NQS1XWElTb0Jpa1F5aEtjaVlvSk1ldnBHY2x4XzNhT2FEaDY3N1pPZ0pnLV9CdGZMZzdoaXNFemZsNTJ6T21lcnpKWjludmRPNHg5NWZCanlXMVluUW83T0xpajlqYWFZbFYwZW5ocTZmbGYwWmJ6ejFLdU10cFZHaDdnWjcxRUl0RU1R?oc=5"}, {"title": "Review finds oncology palliative AI research relies heavily on retrospective records", "takeaway": "Medical research underlines the dependency on historical clinical datasets for building health AI systems.", "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcFlZc1ZrbW9mNTI4c3Y5Y1hoMVN1djhUOUZxdEYyc3NnR2tyc3VUaEx1LXJSTWhfQlI3cnh4ajkxTWVaN3d5a0p6eHl5VkZZZVZKVFVZSVJtT2JYeFk2Wk1hVUxxdEhPOGc4aXJzRlBCcks0NDlOakF4cm5zNTVIWVFJaVBJbkwwZ2FxZEI4MjJ1X1dJaHdtcWRSdGMwdnE1cWphODJGbzYwOUUzdUE?oc=5"}], "beginner_precautions": ["Do not get overwhelmed by software tools (like Python libraries or Cloud platforms); focus purely on understanding what business question you are trying to answer.", "Do not assume all data is clean and ready; real-world data is messy, full of missing values, and requires careful structuring before any analysis can happen.", "Always clarify the end goal and who the stakeholder is before writing any code or building charts in a company project."], "mini_project": {"title": "Categorizing Coffee Shop Orders: Structured vs. Unstructured Data", "goal": "Build a mini classification guide for a local coffee shop's daily operational records.", "steps": ["List out 5 columns of structured data a coffee shop collects (e.g., Order ID, Price, Timestamp).", "List out 2 types of unstructured data the coffee shop generates (e.g., customer review tweets, barista shift notes).", "Write a short 3-sentence summary of how a Data Analyst would combine both to recommend a new menu item."]}, "lessons": [{"topic": "1. What is Data? Structured vs Unstructured Data Explained Simply", "intuition": "<p>Imagine running a kitchen. <b>Structured data<\/b> is like items neatly organized in labeled jars on a spice rack: you know exactly where the salt is, its weight, and its expiry date (rows and columns like an Excel spreadsheet). <b>Unstructured data<\/b> is like a messy kitchen junk drawer filled with torn paper recipes, voice memos, and photos of dishes you cooked last year.<\/p><p>As a Data Analyst, you will spend a lot of time taking messy, unstructured information and organizing it into clean, structured tables so computers can analyze it easily.<\/p>", "illustration_svg": "<svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'><rect width='640' height='220' fill='#eff6ff'/><rect x='40' y='40' width='250' height='140' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='60' y='70' font-size='14' font-weight='bold' fill='#1e293b'>Structured Data (Table)<\/text><line x1='60' y1='85' x2='270' y2='85' stroke='#cbd5e1'/><text x='60' y='110' font-size='12' fill='#475569'>ID | Name | Age<\/text><text x='60' y='135' font-size='12' fill='#475569'>01 | Alice | 22<\/text><text x='60' y='160' font-size='12' fill='#475569'>02 | Bob   | 24<\/text><rect x='350' y='40' width='250' height='140' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='370' y='70' font-size='14' font-weight='bold' fill='#1e293b'>Unstructured Data (Messy)<\/text><text x='370' y='105' font-size='12' fill='#475569'>- Voice Memos (Audio)<\/text><text x='370' y='130' font-size='12' fill='#475569'>- Customer Feedback Tweets<\/text><text x='370' y='155' font-size='12' fill='#475569'>- Scanned PDF Receipts<\/text><\/svg>", "when_to_use": "Use structured data for fast mathematical calculations and SQL queries (dashboards, sales reports). Use unstructured data when analyzing human sentiment, images, or customer support transcripts using natural language processing.", "code_example": "# Example: Python representation of Structured vs Unstructured data\n\n# Structured Data: Clean list of dictionaries (rows and columns)\ncustomers_structured = [\n    {\"customer_id\": 101, \"city\": \"New York\", \"spent\": 150.50},\n    {\"customer_id\": 102, \"city\": \"Chicago\", \"spent\": 89.20}\n]\n\n# Unstructured Data: Free-form text review\ncustomer_review_unstructured = \"Loved the fast delivery! But the box was slightly dented. 4/5 stars.\"", "youtube_recommendation": {"title": "Structured vs Unstructured Data Explained", "channel": "Alex The Analyst", "search_query": "Alex The Analyst structured vs unstructured data", "url": "https://www.youtube.com/results?search_query=Alex+The+Analyst+structured+vs+unstructured+data"}, "key_takeaways": ["Data is simply recorded facts or figures about the world.", "Structured data fits neatly into rows and columns (SQL tables, Excel).", "Unstructured data includes text, audio, video, and images that require processing."]}, {"topic": "2. What Does a Data Analyst Actually Do Every Day?", "intuition": "<p>Think of a Data Analyst as a high-powered <b>detective for a business<\/b>. When sales drop unexpectedly or a company wants to launch a new product, leadership doesn't guess\u2014they call the Data Analyst.<\/p><p>Your day-to-day workflow looks like this: First, you collect raw data from databases. Second, you clean it up (removing errors and duplicates). Third, you analyze it using SQL, Excel, or Python to find interesting patterns. Finally, you build visual dashboards (using tools like Tableau or PowerBI) to tell a clear story to non-technical managers so they can make smart decisions.<\/p>", "illustration_svg": "<svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'><rect width='640' height='220' fill='#eff6ff'/><rect x='30' y='80' width='110' height='60' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='50' y='115' font-size='12' font-weight='bold' fill='#1e293b'>1. Collect<\/text><line x1='140' y1='110' x2='170' y2='110' stroke='#2563eb' stroke-width='2'/><polygon points='170,105 180,110 170,115' fill='#2563eb'/><rect x='180' y='80' width='110' height='60' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='200' y='115' font-size='12' font-weight='bold' fill='#1e293b'>2. Clean<\/text><line x1='290' y1='110' x2='320' y2='110' stroke='#2563eb' stroke-width='2'/><polygon points='320,105 330,110 320,115' fill='#2563eb'/><rect x='330' y='80' width='110' height='60' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='350' y='115' font-size='12' font-weight='bold' fill='#1e293b'>3. Analyze<\/text><line x1='440' y1='110' x2='470' y2='110' stroke='#2563eb' stroke-width='2'/><polygon points='470,105 480,110 470,115' fill='#2563eb'/><rect x='480' y='80' width='130' height='60' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='500' y='115' font-size='12' font-weight='bold' fill='#1e293b'>4. Visualize<\/text><\/svg>", "when_to_use": "Used across every industry (tech, healthcare, finance, retail) whenever a business needs historical reporting, KPI tracking, or answers to diagnostic questions like 'Why did our user sign-ups drop last Tuesday?'", "code_example": "-- Simple SQL query a Data Analyst runs daily to find total revenue by product\nSELECT \n    product_category, \n    SUM(sale_amount) AS total_revenue\nFROM \n    sales_transactions\nWHERE \n    sale_date >= '2026-01-01'\nGROUP BY \n    product_category\nORDER BY \n    total_revenue DESC;", "youtube_recommendation": {"title": "What Does a Data Analyst Actually Do?", "channel": "Luke Barousse", "search_query": "Luke Barousse what does a data analyst do", "url": "https://www.youtube.com/results?search_query=Luke+Barousse+what+does+a+data+analyst+do"}, "key_takeaways": ["Data analysts bridge the gap between raw data and business decision-making.", "Core tools include SQL, Excel, and dashboard tools like Power BI or Tableau.", "Storytelling with data is just as important as writing technical queries."]}, {"topic": "3. Data Analyst vs Data Scientist vs Data Engineer: Clear Roadmap", "intuition": "<p>Think of a data team like a <b>restaurant crew<\/b>:<\/p><ul><li><b>Data Engineer (The Plumber / Supplier):<\/b> Builds the pipes and refrigeration units so clean water and fresh ingredients arrive safely in the kitchen. They build database pipelines.<\/li><li><b>Data Analyst (The Chef / Historian):<\/b> Takes the ingredients, inspects what customers loved last week, looks at recipe trends, and serves up delicious reports and dashboards so the restaurant owner knows what to cook next.<\/li><li><b>Data Scientist (The Food Futurist / Chemist):<\/b> Invents completely new experimental recipes, builds AI flavor-prediction models, and forecasts trends months into the future using machine learning.<\/li><\/ul>", "illustration_svg": "<svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'><rect width='640' height='220' fill='#eff6ff'/><rect x='30' y='50' width='175' height='130' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='50' y='80' font-size='13' font-weight='bold' fill='#1e293b'>Data Engineer<\/text><text x='50' y='110' font-size='11' fill='#475569'>- Builds pipelines<\/text><text x='50' y='135' font-size='11' fill='#475569'>- Manages databases<\/text><text x='50' y='160' font-size='11' fill='#475569'>- Tool: Python, SQL, Airflow<\/text><rect x='232' y='50' width='175' height='130' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='252' y='80' font-size='13' font-weight='bold' fill='#1e293b'>Data Analyst<\/text><text x='252' y='110' font-size='11' fill='#475569'>- SQL & Dashboards<\/text><text x='252' y='135' font-size='11' fill='#475569'>- Descriptive insights<\/text><text x='252' y='160' font-size='11' fill='#475569'>- Tool: SQL, Excel, Tableau<\/text><rect x='435' y='50' width='175' height='130' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='455' y='80' font-size='13' font-weight='bold' fill='#1e293b'>Data Scientist<\/text><text x='455' y='110' font-size='11' fill='#475569'>- Machine learning<\/text><text x='455' y='135' font-size='11' fill='#475569'>- Predictive models<\/text><text x='455' y='160' font-size='11' fill='#475569'>- Tool: Python, ML, Stats<\/text><\/svg>", "when_to_use": "Use this mental map to choose your career specialization. If you love storytelling, dashboards, and business strategy, choose Data Analyst. If you love software engineering and data pipelines, choose Data Engineer. If you love advanced math and predictive AI models, choose Data Scientist.", "code_example": "# Career Skill Matrix Comparison\nanalyst_focus = [\"SQL\", \"Excel\", \"Dashboards\", \"Business Metrics\"]\nengineer_focus = [\"ETL Pipelines\", \"Cloud Storage (AWS/GCP)\", \"SQL\", \"Python\"]\nscientist_focus = [\"Machine Learning\", \"Statistics\", \"Python\", \"Predictive Modeling\"]", "youtube_recommendation": {"title": "Data Analyst vs Data Scientist vs Data Engineer", "channel": "Ken Jee", "search_query": "Ken Jee data analyst vs data scientist vs data engineer", "url": "https://www.youtube.com/results?search_query=Ken+Jee+data+analyst+vs+data+scientist+vs+data+engineer"}, "key_takeaways": ["Data Engineers make data accessible and structured.", "Data Analysts analyze historical data to help companies make day-to-day decisions.", "Data Scientists use advanced machine learning to predict future outcomes."]}], "quiz": [{"tag": "Today's Topic", "skill": "Data Basics", "question": "Which of the following is the best example of structured data?", "code": "", "options": ["A 30-second audio recording of a customer complaint", "A relational database table containing customer ID, name, and purchase amount", "A hand-written PDF receipt scanned as an image", "A free-form tweet about a new smartphone launch"], "answer_index": 1, "explanation": "Structured data is organized in a rigid format with rows and columns, such as database tables or spreadsheets."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "What is the primary role of a Data Analyst in an organization?", "code": "", "options": ["To build cloud server clusters and manage IT hardware infrastructure", "To train deep learning neural networks for autonomous cars", "To examine historical data, generate insights, and build visual dashboards for business decisions", "To write operating system kernels in C++"], "answer_index": 2, "explanation": "Data analysts focus on exploring historical data, answering business questions, and creating dashboards to guide stakeholders."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "Which data role is primarily responsible for building ETL pipelines and ensuring data flows smoothly from source to data warehouse?", "code": "", "options": ["Data Analyst", "Data Engineer", "UI/UX Designer", "Financial Auditor"], "answer_index": 1, "explanation": "Data Engineers specialize in data pipelines, infrastructure, and making sure clean data is stored properly for others to use."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "If you are asked to analyze sentiment from customer support chat logs and customer voice recordings, what type of data are you predominantly working with?", "code": "", "options": ["Structured numerical data", "Unstructured data", "Transactional relational data", "Normalized tabular data"], "answer_index": 1, "explanation": "Chat logs and audio recordings lack a pre-defined row-column structure, classifying them as unstructured data."}, {"tag": "Today's Topic", "skill": "SQL", "question": "What will the following SQL query output?", "code": "SELECT department, COUNT(*) AS emp_count FROM employees GROUP BY department;", "options": ["The total salary of every employee combined", "The number of employees in each department", "A list of all employees ordered by department name", "The name of the department with the highest salary"], "answer_index": 1, "explanation": "Using GROUP BY department with COUNT(*) calculates the total number of records (employees) per department."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "Which of the following describes the work of a Data Scientist compared to a Data Analyst?", "code": "", "options": ["Data Scientists focus exclusively on manual data entry in Excel spreadsheets.", "Data Scientists typically build predictive machine learning models and use advanced statistics.", "Data Scientists only create static PDF reports for quarterly board meetings.", "Data Scientists do not write any code."], "answer_index": 1, "explanation": "Data Scientists leverage machine learning and advanced math to predict future trends, whereas analysts focus more on descriptive reporting."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "Why is data cleaning considered a crucial step before conducting any data analysis?", "code": "", "options": ["Because raw data often contains duplicates, missing values, and typos that distort analysis results", "Because computers refuse to store files larger than 1MB", "Because data cleaning is required by government tax laws", "Because unclean data can physically damage computer hard drives"], "answer_index": 0, "explanation": "Real-world data is messy; cleaning ensures accuracy so that business insights are reliable."}, {"tag": "Today's Topic", "skill": "SQL", "question": "In SQL, which keyword is used to filter rows before aggregation takes place?", "code": "SELECT category, SUM(sales) FROM orders WHERE region = 'North' GROUP BY category;", "options": ["HAVING", "WHERE", "GROUP BY", "ORDER BY"], "answer_index": 1, "explanation": "The WHERE clause filters individual rows before any grouping or aggregation is performed."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "Which tool is most commonly associated with creating executive-facing interactive business dashboards?", "code": "", "options": ["Microsoft Word", "Tableau or Power BI", "Adobe Photoshop", "Notepad++"], "answer_index": 1, "explanation": "Tableau and Power BI are industry-standard business intelligence tools built specifically for interactive dashboarding."}, {"tag": "Today's Topic", "skill": "Code Challenge", "question": "What is the output of this Python snippet using Pandas?", "code": "import pandas as pd\ndf = pd.DataFrame({'A': [10, 20, 30], 'B': [5, 5, 5]})\nprint(df['A'].sum() + df['B'].mean())", "options": ["65.0", "60.0", "55.0", "70.0"], "answer_index": 0, "explanation": "df['A'].sum() is 10 + 20 + 30 = 60. df['B'].mean() is (5+5+5)/3 = 5.0. 60 + 5.0 = 65.0."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "When a stakeholder asks a Data Analyst 'Why did sales drop last month?', what type of analytics is the analyst performing?", "code": "", "options": ["Descriptive analytics", "Diagnostic analytics", "Predictive analytics", "Prescriptive analytics"], "answer_index": 1, "explanation": "Diagnostic analytics investigates the root causes and 'why' behind past events."}, {"tag": "Today's Topic", "skill": "SQL", "question": "Which SQL clause is used to filter aggregated results (like filtering for departments with an average salary greater than 50000)?", "code": "", "options": ["WHERE", "FILTER", "HAVING", "LIMIT"], "answer_index": 2, "explanation": "HAVING is specifically designed to filter groups after an aggregation (like SUM or AVG) has been computed."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "Which of these best describes 'Metadata'?", "code": "", "options": ["Data that is corrupted beyond repair", "Data about data (e.g., column names, data types, creation date)", "Data stored exclusively in cloud memory", "Encrypted password data"], "answer_index": 1, "explanation": "Metadata provides context and information about other data, such as what each column in a table represents."}, {"tag": "Today's Topic", "skill": "Code Challenge", "question": "What will this Python list comprehension return?", "code": "nums = [1, 2, 3, 4]\nres = [x * 2 for x in nums if x % 2 == 0]\nprint(res)", "options": ["[2, 4, 6, 8]", "[4, 8]", "[2, 6]", "[1, 3]"], "answer_index": 1, "explanation": "The condition 'x % 2 == 0' selects only even numbers (2 and 4), and multiplying each by 2 yields [4, 8]."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "In the context of the data restaurant analogy, what does a Data Engineer provide to the Data Analyst?", "code": "", "options": ["Clean, structured ingredients (databases and pipelines) ready for analysis", "Final slide decks for executive presentations", "Customer complaints written on paper napkins", "Marketing budgets for social media ads"], "answer_index": 0, "explanation": "Data Engineers build the infrastructure and data pipelines that supply clean, reliable data to analysts."}]};
+document.getElementById("page-title").textContent = DATA.day_title + " (" + DATA.date + ")";
+document.getElementById("page-sub").textContent = DATA.level + " • 3 Topics • Mini-Project • " + DATA.quiz.length + "-Min Timed Quiz";
+document.getElementById("reg-link").href = DATA.register_url;
+
+const tabsEl = document.getElementById("tabs");
+const lessonView = document.getElementById("lesson-view");
+const practiceView = document.getElementById("practice-view");
+const quizView = document.getElementById("quiz-view");
+const dashView = document.getElementById("dash-view");
+const careerView = document.getElementById("career-view");
+
+DATA.lessons.forEach((l, i) => {
+  const b = document.createElement("button");
+  b.className = "tab-btn" + (i === 0 ? " active" : "");
+  b.textContent = "Topic " + (i + 1);
+  b.onclick = () => showLesson(i, b);
+  tabsEl.appendChild(b);
+});
+
+const pracTab = document.createElement("button");
+pracTab.className = "tab-btn";
+pracTab.textContent = "Precautions & Project";
+pracTab.onclick = () => showPractice(pracTab);
+tabsEl.appendChild(pracTab);
+
+const quizTab = document.createElement("button");
+quizTab.className = "tab-btn";
+quizTab.textContent = "Timed Quiz (" + DATA.quiz.length + " Qs)";
+quizTab.onclick = () => showQuizIntro(quizTab);
+tabsEl.appendChild(quizTab);
+
+const dashTab = document.createElement("button");
+dashTab.className = "tab-btn";
+dashTab.textContent = "My Dashboard";
+dashTab.onclick = () => showDashboard(dashTab);
+tabsEl.appendChild(dashTab);
+
+const careerTab = document.createElement("button");
+careerTab.className = "tab-btn";
+careerTab.textContent = "Career & Certs";
+careerTab.onclick = () => showCareer(careerTab);
+tabsEl.appendChild(careerTab);
+
+function setActive(btn) {
+  document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function hideAll() {
+  clearInterval(timerId);
+  [lessonView, practiceView, quizView, dashView, careerView].forEach(v => v.classList.add("hidden"));
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function showCareer(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  careerView.classList.remove("hidden");
+  const certs = DATA.career.mnc_certs.map(c => `
+    <div class="cert-card">
+      <div><strong>${c.name}</strong><br><span style="font-size:0.86rem;color:#475569;">${c.org} &bull; ${c.best_for}</span></div>
+      <a class="cert-link" href="${c.url}" target="_blank" rel="noopener">Explore &rarr;</a>
+    </div>`).join("");
+  const sims = DATA.career.forage_sims.map(s => `
+    <div class="cert-card">
+      <div><strong>${s.name}</strong><br><span style="font-size:0.86rem;color:#475569;">${s.org} &bull; ${s.duration}</span></div>
+      <a class="cert-link" style="background:#0f766e;" href="${s.url}" target="_blank" rel="noopener">Start Simulation &rarr;</a>
+    </div>`).join("");
+  careerView.innerHTML = `
+    <h2>Recommended MNC Certifications & Virtual Internships</h2>
+    <p style="color:#475569;">Quality beats quantity. Skip random certificates—focus only on globally recognized MNC credentials and short 3–4 hour virtual job simulations that strengthen your resume.</p>
+    <h3>Top MNC Certifications (Optional & Resume-Worthy)</h3>
+    ${certs}
+    <h3>Forage Virtual Job Simulations (3–4 Hours, Free)</h3>
+    ${sims}
+  `;
+}
+
+function getStats() {
+  try { return JSON.parse(localStorage.getItem("ds_portal_stats_v1")) || { history: [], skills: {} }; }
+  catch { return { history: [], skills: {} }; }
+}
+
+function saveAttempt(scoreVal, totalVal, sessionSkills) {
+  const stats = getStats();
+  stats.history.unshift({ date: DATA.date, day: DATA.day_title, score: scoreVal, total: totalVal, pct: Math.round((scoreVal / totalVal) * 100) });
+  Object.keys(sessionSkills).forEach(sk => {
+    if (!stats.skills[sk]) stats.skills[sk] = { correct: 0, total: 0 };
+    stats.skills[sk].correct += sessionSkills[sk].correct;
+    stats.skills[sk].total += sessionSkills[sk].total;
+  });
+  localStorage.setItem("ds_portal_stats_v1", JSON.stringify(stats));
+}
+
+function showDashboard(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  dashView.classList.remove("hidden");
+  const stats = getStats();
+  const totalSessions = stats.history.length;
+  const totalQs = stats.history.reduce((a, h) => a + h.total, 0);
+  const totalCorrect = stats.history.reduce((a, h) => a + h.score, 0);
+  const avgPct = totalQs ? Math.round((totalCorrect / totalQs) * 100) : 0;
+  const skillEntries = Object.entries(stats.skills).map(([name, s]) => ({ name, correct: s.correct, total: s.total, pct: Math.round((s.correct / s.total) * 100) })).sort((a, b) => a.pct - b.pct);
+  const weakSkills = skillEntries.filter(s => s.pct < 60);
+  const strongSkills = skillEntries.filter(s => s.pct >= 75);
+  const skillBars = skillEntries.length ? skillEntries.map(s => {
+    const cls = s.pct >= 75 ? "strong" : (s.pct >= 60 ? "mid" : "weak");
+    return `<div class="skill-row"><div class="skill-head"><span>${s.name}</span><span>${s.pct}% (${s.correct}/${s.total})</span></div><div class="bar-bg"><div class="bar-fill ${cls}" style="width:${s.pct}%"></div></div></div>`;
+  }).join("") : "<p>Complete your first timed quiz to see your skill breakdown here!</p>";
+  const histRows = stats.history.slice(0, 10).map(h => `<tr><td>${h.date}</td><td>${h.day}</td><td><strong>${h.score}/${h.total}</strong> (${h.pct}%)</td></tr>`).join("");
+  dashView.innerHTML = `
+    <h2>My Learning & Grip Dashboard</h2>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">${totalSessions}</div><div>Quizzes Completed</div></div>
+      <div class="stat-card"><div class="stat-num">${avgPct}%</div><div>Overall Grip</div></div>
+      <div class="stat-card"><div class="stat-num">${totalQs}</div><div>Questions Solved</div></div>
+    </div>
+    <h3>Strengths & Weaknesses</h3>
+    <p><strong>Strong Areas (75%+):</strong> ${strongSkills.length ? strongSkills.map(s => s.name).join(", ") : "Keep practicing!"}</p>
+    <p><strong>Needs Revision (&lt;60%):</strong> ${weakSkills.length ? weakSkills.map(s => s.name).join(", ") : "No weak areas yet!"}</p>
+    <div style="margin-top:14px;">${skillBars}</div>
+    <h3>Recent Quiz History</h3>
+    ${histRows ? `<table><tr><th>Date</th><th>Session</th><th>Score</th></tr>${histRows}</table>` : "<p>No attempts recorded yet.</p>"}
+    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="action-btn" onclick="exportStats()">Export Progress (JSON)</button>
+      <button class="action-btn" style="background:#64748b;" onclick="if(confirm('Reset all dashboard stats?')){localStorage.removeItem('ds_portal_stats_v1'); showDashboard();}">Reset Stats</button>
+    </div>`;
+}
+
+function exportStats() {
+  const blob = new Blob([localStorage.getItem("ds_portal_stats_v1") || "{}"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ds_learning_progress.json";
+  a.click();
+}
+
+function showLesson(idx, btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  lessonView.classList.remove("hidden");
+  const l = DATA.lessons[idx];
+  const yt = l.youtube_recommendation || {};
+  const nextIdx = idx + 1;
+  const nextLabel = idx < DATA.lessons.length - 1 ? `Next: Topic ${idx+2} &rarr;` : `Next: Precautions & Mini-Project &rarr;`;
+  lessonView.innerHTML = `
+    <span class="badge">Topic ${idx+1} of ${DATA.lessons.length}</span>
+    <h2>${l.topic}</h2>
+    <h3>Concept & Intuition (From Scratch)</h3>
+    <div>${l.intuition}</div>
+    ${l.illustration_svg ? `<h3>Visual Illustration</h3><div class="svg-box">${l.illustration_svg}</div>` : ""}
+    <h3>When to Use What (Real-World Use Cases)</h3>
+    <div>${l.when_to_use}</div>
+    <h3>Code / Example in Practice</h3>
+    <pre><code>${escapeHtml(l.code_example)}</code></pre>
+    ${yt.url ? `<div class="yt-box"><div><strong>Recommended Video:</strong> ${yt.title || l.topic}<br><span style="font-size:0.85rem;color:#64748b;">Channel: ${yt.channel || "Top Data Educators"}</span></div><a class="yt-btn" href="${yt.url}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div>` : ""}
+    <h3>Key Takeaways</h3>
+    <ul>${l.key_takeaways.map(t => `<li>${t}</li>`).join("")}</ul>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${nextIdx}].click()">${nextLabel}</button>`;
+}
+
+function showPractice(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  practiceView.classList.remove("hidden");
+  const mp = DATA.mini_project || {};
+  practiceView.innerHTML = `
+    <h2>Zero-Experience Guide & Mini-Project</h2>
+    <div class="warn-box"><h3 style="margin-top:0;color:#b45309;">Precautions for Beginners (Zero Practical Experience)</h3><ul>${(DATA.beginner_precautions || []).map(p => `<li>${p}</li>`).join("")}</ul></div>
+    <div class="proj-box"><h3 style="margin-top:0;color:#15803d;">Today's Hands-On Mini-Project: ${mp.title || ""}</h3><p><strong>Goal:</strong> ${mp.goal || ""}</p><ol>${(mp.steps || []).map(s => `<li>${s}</li>`).join("")}</ol></div>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${DATA.lessons.length + 1}].click()">Start Timed Quiz &rarr;</button>`;
+}
+
+let qIdx = 0, score = 0, timeLeft = 60, timerId = null, answered = false, sessionSkills = {};
+
+function showQuizIntro(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  quizView.classList.remove("hidden");
+  quizView.innerHTML = `
+    <h2>Cumulative Timed Quiz (${DATA.quiz.length} Questions / ${DATA.quiz.length} Minutes)</h2>
+    <p>Covers today's 3 topics plus spaced-repetition revision from past days. Your results automatically update your Dashboard.</p>
+    <p><strong>Timer:</strong> 60 seconds per question.</p>
+    <button class="action-btn" onclick="startQuiz()">Start Quiz Now</button>`;
+}
+
+function startQuiz() { qIdx = 0; score = 0; sessionSkills = {}; renderQuestion(); }
+
+function renderQuestion() {
+  clearInterval(timerId);
+  if (qIdx >= DATA.quiz.length) {
+    saveAttempt(score, DATA.quiz.length, sessionSkills);
+    quizView.innerHTML = `
+      <h2>Quiz Complete!</h2>
+      <p style="font-size:1.3rem;font-weight:700;">Your Score: ${score} / ${DATA.quiz.length} (${Math.round(score/DATA.quiz.length*100)}%)</p>
+      <p>Your progress and skill strengths have been saved to your Dashboard.</p>
+      <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${DATA.lessons.length + 2}].click()">View My Dashboard &rarr;</button>
+      <button class="action-btn" style="background:#64748b;margin-left:8px;" onclick="startQuiz()">Retake Quiz</button>`;
+    return;
+  }
+  answered = false; timeLeft = 60;
+  const q = DATA.quiz[qIdx];
+  quizView.innerHTML = `
+    <div id="tbar" class="timer-bar"><span>Question ${qIdx+1} / ${DATA.quiz.length}</span><span id="tval">Time Left: 60s</span></div>
+    <span class="badge">${q.tag} &bull; ${q.skill || "General"}</span>
+    <h3>${q.question}</h3>
+    ${q.code ? `<pre><code>${escapeHtml(q.code)}</code></pre>` : ""}
+    <div id="opts">${q.options.map((o, i) => `<button class="opt-btn" onclick="selectOpt(${i})">${o}</button>`).join("")}</div>
+    <div id="exp" class="exp-box"></div>
+    <button id="next-q" class="action-btn hidden" onclick="qIdx++; renderQuestion();">${qIdx === DATA.quiz.length - 1 ? "Finish & View Score" : "Next Question &rarr;"}</button>`;
+  timerId = setInterval(() => {
+    timeLeft--;
+    const tv = document.getElementById("tval"), tb = document.getElementById("tbar");
+    if (tv) tv.textContent = "Time Left: " + timeLeft + "s";
+    if (timeLeft <= 10 && tb) tb.classList.add("timer-danger");
+    if (timeLeft <= 0) { clearInterval(timerId); selectOpt(-1); }
+  }, 1000);
+}
+
+function selectOpt(chosen) {
+  if (answered) return;
+  answered = true; clearInterval(timerId);
+  const q = DATA.quiz[qIdx], sk = q.skill || "General";
+  if (!sessionSkills[sk]) sessionSkills[sk] = { correct: 0, total: 0 };
+  sessionSkills[sk].total++;
+  document.querySelectorAll(".opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.answer_index) b.classList.add("correct");
+    else if (i === chosen) b.classList.add("wrong");
+  });
+  if (chosen === q.answer_index) { score++; sessionSkills[sk].correct++; }
+  const exp = document.getElementById("exp");
+  exp.style.display = "block";
+  exp.innerHTML = (chosen === -1 ? "<strong>Time's up!</strong> " : "") + q.explanation;
+  document.getElementById("next-q").classList.remove("hidden");
+}
+
+showLesson(0);
+</script>
+</body>
+</html>
