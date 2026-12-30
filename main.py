@@ -98,7 +98,7 @@ Rules:
 - "news_summary" MUST have 4 items from the headlines above.
 """
 
-api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
+models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
 payload = {
     "contents": [{"parts": [{"text": prompt}]}],
     "generationConfig": {
@@ -106,10 +106,23 @@ payload = {
         "maxOutputTokens": 16384
     }
 }
-res = requests.post(api_url, json=payload, timeout=90).json()
-if "candidates" not in res:
-    print("GEMINI API ERROR:", res)
-    raise Exception("Gemini API failed - check logs above")
+
+res = None
+for model in models:
+    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_KEY}"
+    for attempt in range(3):
+        r = requests.post(api_url, json=payload, timeout=90).json()
+        if "candidates" in r:
+            res = r
+            print(f"Success using {model} (attempt {attempt + 1})")
+            break
+        print(f"{model} attempt {attempt + 1} failed:", r.get("error", {}).get("message", r))
+        time.sleep(5)
+    if res:
+        break
+
+if not res:
+    raise Exception("All Gemini models failed - check logs above")
 
 content = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
 
