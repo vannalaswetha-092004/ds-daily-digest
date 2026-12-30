@@ -8,6 +8,9 @@ GMAIL_USER = os.environ["GMAIL_USER"].strip()
 GMAIL_PASS = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
 QUIZ_BASE_URL = os.environ["QUIZ_BASE_URL"].strip().rstrip("/")
 
+# Paste your Google Form link here for public registrations
+REGISTER_FORM_URL = "https://forms.gle/your-form-link-here"
+
 # 1. Pick today's day number, topics, level, and scaling quiz counts
 START_DATE = datetime.date(2026, 12, 30)
 today = datetime.date.today()
@@ -51,7 +54,7 @@ for item in root.findall("./channel/item")[:5]:
     news_items.append(f"- {item.find('title').text} ({item.find('link').text})")
 news_text = "\n".join(news_items)
 
-# 3. Generate detailed beginner-friendly lessons + precautions + mini-project + scaling quiz
+# 3. Generate detailed lessons + precautions + mini-project + scaling quiz
 prompt = f"""
 You are a patient, world-class Data Analytics & Data Science mentor teaching a B.Tech student who has ZERO practical experience.
 Explain concepts like teaching an absolute beginner first (simple analogies, zero jargon without explaining it), and then gradually build up to professional industry thinking.
@@ -154,15 +157,33 @@ for lesson in content.get("lessons", []):
     q = urllib.parse.quote_plus(yt.get("search_query", lesson["topic"] + " explained simply"))
     yt["url"] = f"https://www.youtube.com/results?search_query={q}"
 
+# Curated Top MNC Certifications & Forage Virtual Internships (High-Value Only)
+career_data = {
+    "mnc_certs": [
+        {"name": "Google Data Analytics Professional Certificate", "org": "Google (Coursera)", "best_for": "Data Analyst Foundations (SQL, Spreadsheets, R, Tableau)", "url": "https://www.coursera.org/professional-certificates/google-data-analytics"},
+        {"name": "Microsoft Certified: Power BI Data Analyst Associate (PL-300)", "org": "Microsoft", "best_for": "Industry-recognized BI & Dashboarding credential", "url": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"},
+        {"name": "IBM Data Science Professional Certificate", "org": "IBM (Coursera)", "best_for": "Python, SQL, Data Visualization & Intro to ML", "url": "https://www.coursera.org/professional-certificates/ibm-data-science"},
+        {"name": "AWS Certified Machine Learning - Specialty / AI Practitioner", "org": "Amazon Web Services", "best_for": "Cloud ML & Production Deployment", "url": "https://aws.amazon.com/certification/"}
+    ],
+    "forage_sims": [
+        {"name": "Data Visualisation: Empowering Business with Effective Insights", "org": "Tata Group (Forage)", "duration": "3–4 Hours (Free)", "url": "https://www.theforage.com/simulations/tata/data-visualisation-p5xo"},
+        {"name": "Power BI Job Simulation", "org": "PwC Switzerland (Forage)", "duration": "3–4 Hours (Free)", "url": "https://www.theforage.com/simulations/pwc-ch/power-bi-cqxg"},
+        {"name": "Data Science Job Simulation", "org": "BCG X (Forage)", "duration": "4–5 Hours (Free)", "url": "https://www.theforage.com/simulations/bcg/data-science-ccxo"},
+        {"name": "Data Analytics and Visualization Job Simulation", "org": "Accenture North America (Forage)", "duration": "3–4 Hours (Free)", "url": "https://www.theforage.com/simulations/accenture-nam/data-analytics-mmlb"}
+    ]
+}
+
 safe_json = json.dumps({
     "day_title": day_title,
     "level": level,
     "date": str(today),
     "total_q": total_q,
+    "register_url": REGISTER_FORM_URL,
+    "career": career_data,
     **content
 }).replace("</", "<\\/")
 
-# 4. Build Interactive Single-Page Learning, Timed Quiz & Dashboard Portal
+# 4. Build Interactive Website Portal (Lessons + Precautions + Quiz + Dashboard + Career)
 portal_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -173,10 +194,11 @@ portal_html = f"""<!DOCTYPE html>
   :root {{ --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; }}
   * {{ box-sizing: border-box; }}
   body {{ font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; line-height: 1.65; }}
-  .container {{ max-width: 880px; margin: 0 auto; }}
-  header {{ background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 18px; }}
-  header h1 {{ margin: 0 0 6px; font-size: 1.45rem; }}
-  header p {{ margin: 0; opacity: 0.92; font-size: 0.92rem; }}
+  .container {{ max-width: 900px; margin: 0 auto; }}
+  header {{ background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }}
+  header h1 {{ margin: 0 0 6px; font-size: 1.4rem; }}
+  header p {{ margin: 0; opacity: 0.92; font-size: 0.9rem; }}
+  .reg-btn {{ background: #fff; color: #1d4ed8; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }}
   .tabs {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }}
   .tab-btn {{ padding: 10px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); }}
   .tab-btn.active {{ background: var(--primary); color: #fff; border-color: var(--primary); }}
@@ -189,6 +211,8 @@ portal_html = f"""<!DOCTYPE html>
   .yt-btn {{ display: inline-block; padding: 9px 16px; background: #dc2626; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }}
   .warn-box {{ background: #fffbeb; border: 1px solid #fde68a; padding: 16px; border-radius: 10px; margin-bottom: 16px; }}
   .proj-box {{ background: #f0fdf4; border: 1px solid #bbf7d0; padding: 16px; border-radius: 10px; }}
+  .cert-card {{ border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }}
+  .cert-link {{ padding: 8px 14px; background: var(--primary); color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.85rem; }}
   pre {{ background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }}
   .badge {{ display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px; }}
   .timer-bar {{ display: flex; justify-content: space-between; align-items: center; background: #eff6ff; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 700; }}
@@ -217,25 +241,31 @@ portal_html = f"""<!DOCTYPE html>
 <body>
 <div class="container">
   <header>
-    <h1 id="page-title"></h1>
-    <p id="page-sub"></p>
+    <div>
+      <h1 id="page-title"></h1>
+      <p id="page-sub"></p>
+    </div>
+    <a id="reg-link" class="reg-btn" target="_blank" rel="noopener">Register for Daily 5 AM Course</a>
   </header>
   <div class="tabs" id="tabs"></div>
   <div id="lesson-view" class="card"></div>
   <div id="practice-view" class="card hidden"></div>
   <div id="quiz-view" class="card hidden"></div>
   <div id="dash-view" class="card hidden"></div>
+  <div id="career-view" class="card hidden"></div>
 </div>
 <script>
 const DATA = {safe_json};
 document.getElementById("page-title").textContent = DATA.day_title + " (" + DATA.date + ")";
 document.getElementById("page-sub").textContent = DATA.level + " • 3 Topics • Mini-Project • " + DATA.quiz.length + "-Min Timed Quiz";
+document.getElementById("reg-link").href = DATA.register_url;
 
 const tabsEl = document.getElementById("tabs");
 const lessonView = document.getElementById("lesson-view");
 const practiceView = document.getElementById("practice-view");
 const quizView = document.getElementById("quiz-view");
 const dashView = document.getElementById("dash-view");
+const careerView = document.getElementById("career-view");
 
 DATA.lessons.forEach((l, i) => {{
   const b = document.createElement("button");
@@ -263,6 +293,12 @@ dashTab.textContent = "My Dashboard";
 dashTab.onclick = () => showDashboard(dashTab);
 tabsEl.appendChild(dashTab);
 
+const careerTab = document.createElement("button");
+careerTab.className = "tab-btn";
+careerTab.textContent = "Career & Certs";
+careerTab.onclick = () => showCareer(careerTab);
+tabsEl.appendChild(careerTab);
+
 function setActive(btn) {{
   document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
   btn.classList.add("active");
@@ -270,33 +306,45 @@ function setActive(btn) {{
 
 function hideAll() {{
   clearInterval(timerId);
-  lessonView.classList.add("hidden");
-  practiceView.classList.add("hidden");
-  quizView.classList.add("hidden");
-  dashView.classList.add("hidden");
+  [lessonView, practiceView, quizView, dashView, careerView].forEach(v => v.classList.add("hidden"));
 }}
 
 function escapeHtml(s) {{
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }}
 
+function showCareer(btn) {{
+  hideAll();
+  if (btn) setActive(btn);
+  careerView.classList.remove("hidden");
+  const certs = DATA.career.mnc_certs.map(c => `
+    <div class="cert-card">
+      <div><strong>${{c.name}}</strong><br><span style="font-size:0.86rem;color:#475569;">${{c.org}} &bull; ${{c.best_for}}</span></div>
+      <a class="cert-link" href="${{c.url}}" target="_blank" rel="noopener">Explore &rarr;</a>
+    </div>`).join("");
+  const sims = DATA.career.forage_sims.map(s => `
+    <div class="cert-card">
+      <div><strong>${{s.name}}</strong><br><span style="font-size:0.86rem;color:#475569;">${{s.org}} &bull; ${{s.duration}}</span></div>
+      <a class="cert-link" style="background:#0f766e;" href="${{s.url}}" target="_blank" rel="noopener">Start Simulation &rarr;</a>
+    </div>`).join("");
+  careerView.innerHTML = `
+    <h2>Recommended MNC Certifications & Virtual Internships</h2>
+    <p style="color:#475569;">Quality beats quantity. Skip random certificates—focus only on globally recognized MNC credentials and short 3–4 hour virtual job simulations that strengthen your resume.</p>
+    <h3>Top MNC Certifications (Optional & Resume-Worthy)</h3>
+    ${{certs}}
+    <h3>Forage Virtual Job Simulations (3–4 Hours, Free)</h3>
+    ${{sims}}
+  `;
+}}
+
 function getStats() {{
-  try {{
-    return JSON.parse(localStorage.getItem("ds_portal_stats_v1")) || {{ history: [], skills: {{}} }};
-  }} catch {{
-    return {{ history: [], skills: {{}} }};
-  }}
+  try {{ return JSON.parse(localStorage.getItem("ds_portal_stats_v1")) || {{ history: [], skills: {{}} }}; }}
+  catch {{ return {{ history: [], skills: {{}} }}; }}
 }}
 
 function saveAttempt(scoreVal, totalVal, sessionSkills) {{
   const stats = getStats();
-  stats.history.unshift({{
-    date: DATA.date,
-    day: DATA.day_title,
-    score: scoreVal,
-    total: totalVal,
-    pct: Math.round((scoreVal / totalVal) * 100)
-  }});
+  stats.history.unshift({{ date: DATA.date, day: DATA.day_title, score: scoreVal, total: totalVal, pct: Math.round((scoreVal / totalVal) * 100) }});
   Object.keys(sessionSkills).forEach(sk => {{
     if (!stats.skills[sk]) stats.skills[sk] = {{ correct: 0, total: 0 }};
     stats.skills[sk].correct += sessionSkills[sk].correct;
@@ -314,29 +362,14 @@ function showDashboard(btn) {{
   const totalQs = stats.history.reduce((a, h) => a + h.total, 0);
   const totalCorrect = stats.history.reduce((a, h) => a + h.score, 0);
   const avgPct = totalQs ? Math.round((totalCorrect / totalQs) * 100) : 0;
-
-  const skillEntries = Object.entries(stats.skills).map(([name, s]) => ({{
-    name,
-    correct: s.correct,
-    total: s.total,
-    pct: Math.round((s.correct / s.total) * 100)
-  }})).sort((a, b) => a.pct - b.pct);
-
+  const skillEntries = Object.entries(stats.skills).map(([name, s]) => ({{ name, correct: s.correct, total: s.total, pct: Math.round((s.correct / s.total) * 100) }})).sort((a, b) => a.pct - b.pct);
   const weakSkills = skillEntries.filter(s => s.pct < 60);
   const strongSkills = skillEntries.filter(s => s.pct >= 75);
-
   const skillBars = skillEntries.length ? skillEntries.map(s => {{
     const cls = s.pct >= 75 ? "strong" : (s.pct >= 60 ? "mid" : "weak");
-    return `<div class="skill-row">
-      <div class="skill-head"><span>${{s.name}}</span><span>${{s.pct}}% (${{s.correct}}/${{s.total}})</span></div>
-      <div class="bar-bg"><div class="bar-fill ${{cls}}" style="width:${{s.pct}}%"></div></div>
-    </div>`;
+    return `<div class="skill-row"><div class="skill-head"><span>${{s.name}}</span><span>${{s.pct}}% (${{s.correct}}/${{s.total}})</span></div><div class="bar-bg"><div class="bar-fill ${{cls}}" style="width:${{s.pct}}%"></div></div></div>`;
   }}).join("") : "<p>Complete your first timed quiz to see your skill breakdown here!</p>";
-
-  const histRows = stats.history.slice(0, 10).map(h =>
-    `<tr><td>${{h.date}}</td><td>${{h.day}}</td><td><strong>${{h.score}}/${{h.total}}</strong> (${{h.pct}}%)</td></tr>`
-  ).join("");
-
+  const histRows = stats.history.slice(0, 10).map(h => `<tr><td>${{h.date}}</td><td>${{h.day}}</td><td><strong>${{h.score}}/${{h.total}}</strong> (${{h.pct}}%)</td></tr>`).join("");
   dashView.innerHTML = `
     <h2>My Learning & Grip Dashboard</h2>
     <div class="stat-grid">
@@ -345,16 +378,15 @@ function showDashboard(btn) {{
       <div class="stat-card"><div class="stat-num">${{totalQs}}</div><div>Questions Solved</div></div>
     </div>
     <h3>Strengths & Weaknesses</h3>
-    <p><strong>Strong Areas (75%+):</strong> ${{strongSkills.length ? strongSkills.map(s => s.name).join(", ") : "Keep practicing to build strong areas!"}}</p>
-    <p><strong>Needs Revision (&lt;60%):</strong> ${{weakSkills.length ? weakSkills.map(s => s.name).join(", ") : "No weak areas detected yet!"}}</p>
+    <p><strong>Strong Areas (75%+):</strong> ${{strongSkills.length ? strongSkills.map(s => s.name).join(", ") : "Keep practicing!"}}</p>
+    <p><strong>Needs Revision (&lt;60%):</strong> ${{weakSkills.length ? weakSkills.map(s => s.name).join(", ") : "No weak areas yet!"}}</p>
     <div style="margin-top:14px;">${{skillBars}}</div>
     <h3>Recent Quiz History</h3>
     ${{histRows ? `<table><tr><th>Date</th><th>Session</th><th>Score</th></tr>${{histRows}}</table>` : "<p>No attempts recorded yet.</p>"}}
     <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
       <button class="action-btn" onclick="exportStats()">Export Progress (JSON)</button>
       <button class="action-btn" style="background:#64748b;" onclick="if(confirm('Reset all dashboard stats?')){{localStorage.removeItem('ds_portal_stats_v1'); showDashboard();}}">Reset Stats</button>
-    </div>
-  `;
+    </div>`;
 }}
 
 function exportStats() {{
@@ -373,7 +405,6 @@ function showLesson(idx, btn) {{
   const yt = l.youtube_recommendation || {{}};
   const nextIdx = idx + 1;
   const nextLabel = idx < DATA.lessons.length - 1 ? `Next: Topic ${{idx+2}} &rarr;` : `Next: Precautions & Mini-Project &rarr;`;
-
   lessonView.innerHTML = `
     <span class="badge">Topic ${{idx+1}} of ${{DATA.lessons.length}}</span>
     <h2>${{l.topic}}</h2>
@@ -384,18 +415,10 @@ function showLesson(idx, btn) {{
     <div>${{l.when_to_use}}</div>
     <h3>Code / Example in Practice</h3>
     <pre><code>${{escapeHtml(l.code_example)}}</code></pre>
-    ${{yt.url ? `
-      <div class="yt-box">
-        <div>
-          <strong>Recommended Video:</strong> ${{yt.title || l.topic}}<br>
-          <span style="font-size:0.85rem;color:#64748b;">Channel: ${{yt.channel || "Top Data Educators"}}</span>
-        </div>
-        <a class="yt-btn" href="${{yt.url}}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
-      </div>` : ""}}
+    ${{yt.url ? `<div class="yt-box"><div><strong>Recommended Video:</strong> ${{yt.title || l.topic}}<br><span style="font-size:0.85rem;color:#64748b;">Channel: ${{yt.channel || "Top Data Educators"}}</span></div><a class="yt-btn" href="${{yt.url}}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div>` : ""}}
     <h3>Key Takeaways</h3>
     <ul>${{l.key_takeaways.map(t => `<li>${{t}}</li>`).join("")}}</ul>
-    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{nextIdx}}].click()">${{nextLabel}}</button>
-  `;
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{nextIdx}}].click()">${{nextLabel}}</button>`;
 }}
 
 function showPractice(btn) {{
@@ -405,17 +428,9 @@ function showPractice(btn) {{
   const mp = DATA.mini_project || {{}};
   practiceView.innerHTML = `
     <h2>Zero-Experience Guide & Mini-Project</h2>
-    <div class="warn-box">
-      <h3 style="margin-top:0;color:#b45309;">Precautions for Beginners (Zero Practical Experience)</h3>
-      <ul>${{(DATA.beginner_precautions || []).map(p => `<li>${{p}}</li>`).join("")}}</ul>
-    </div>
-    <div class="proj-box">
-      <h3 style="margin-top:0;color:#15803d;">Today's Hands-On Mini-Project: ${{mp.title || ""}}</h3>
-      <p><strong>Goal:</strong> ${{mp.goal || ""}}</p>
-      <ol>${{(mp.steps || []).map(s => `<li>${{s}}</li>`).join("")}}</ol>
-    </div>
-    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{DATA.lessons.length + 1}}].click()">Start Timed Quiz &rarr;</button>
-  `;
+    <div class="warn-box"><h3 style="margin-top:0;color:#b45309;">Precautions for Beginners (Zero Practical Experience)</h3><ul>${{(DATA.beginner_precautions || []).map(p => `<li>${{p}}</li>`).join("")}}</ul></div>
+    <div class="proj-box"><h3 style="margin-top:0;color:#15803d;">Today's Hands-On Mini-Project: ${{mp.title || ""}}</h3><p><strong>Goal:</strong> ${{mp.goal || ""}}</p><ol>${{(mp.steps || []).map(s => `<li>${{s}}</li>`).join("")}}</ol></div>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{DATA.lessons.length + 1}}].click()">Start Timed Quiz &rarr;</button>`;
 }}
 
 let qIdx = 0, score = 0, timeLeft = 60, timerId = null, answered = false, sessionSkills = {{}};
@@ -426,16 +441,12 @@ function showQuizIntro(btn) {{
   quizView.classList.remove("hidden");
   quizView.innerHTML = `
     <h2>Cumulative Timed Quiz (${{DATA.quiz.length}} Questions / ${{DATA.quiz.length}} Minutes)</h2>
-    <p>Covers today's 3 topics plus spaced-repetition revision from past days. Your results will automatically update your Dashboard.</p>
+    <p>Covers today's 3 topics plus spaced-repetition revision from past days. Your results automatically update your Dashboard.</p>
     <p><strong>Timer:</strong> 60 seconds per question.</p>
-    <button class="action-btn" onclick="startQuiz()">Start Quiz Now</button>
-  `;
+    <button class="action-btn" onclick="startQuiz()">Start Quiz Now</button>`;
 }}
 
-function startQuiz() {{
-  qIdx = 0; score = 0; sessionSkills = {{}};
-  renderQuestion();
-}}
+function startQuiz() {{ qIdx = 0; score = 0; sessionSkills = {{}}; renderQuestion(); }}
 
 function renderQuestion() {{
   clearInterval(timerId);
@@ -446,60 +457,40 @@ function renderQuestion() {{
       <p style="font-size:1.3rem;font-weight:700;">Your Score: ${{score}} / ${{DATA.quiz.length}} (${{Math.round(score/DATA.quiz.length*100)}}%)</p>
       <p>Your progress and skill strengths have been saved to your Dashboard.</p>
       <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{DATA.lessons.length + 2}}].click()">View My Dashboard &rarr;</button>
-      <button class="action-btn" style="background:#64748b;margin-left:8px;" onclick="startQuiz()">Retake Quiz</button>
-    `;
+      <button class="action-btn" style="background:#64748b;margin-left:8px;" onclick="startQuiz()">Retake Quiz</button>`;
     return;
   }}
-  answered = false;
-  timeLeft = 60;
+  answered = false; timeLeft = 60;
   const q = DATA.quiz[qIdx];
   quizView.innerHTML = `
-    <div id="tbar" class="timer-bar">
-      <span>Question ${{qIdx+1}} / ${{DATA.quiz.length}}</span>
-      <span id="tval">Time Left: 60s</span>
-    </div>
+    <div id="tbar" class="timer-bar"><span>Question ${{qIdx+1}} / ${{DATA.quiz.length}}</span><span id="tval">Time Left: 60s</span></div>
     <span class="badge">${{q.tag}} &bull; ${{q.skill || "General"}}</span>
     <h3>${{q.question}}</h3>
     ${{q.code ? `<pre><code>${{escapeHtml(q.code)}}</code></pre>` : ""}}
-    <div id="opts">
-      ${{q.options.map((o, i) => `<button class="opt-btn" onclick="selectOpt(${{i}})">${{o}}</button>`).join("")}}
-    </div>
+    <div id="opts">${{q.options.map((o, i) => `<button class="opt-btn" onclick="selectOpt(${{i}})">${{o}}</button>`).join("")}}</div>
     <div id="exp" class="exp-box"></div>
-    <button id="next-q" class="action-btn hidden" onclick="qIdx++; renderQuestion();">
-      ${{qIdx === DATA.quiz.length - 1 ? "Finish & View Score" : "Next Question &rarr;"}}
-    </button>
-  `;
+    <button id="next-q" class="action-btn hidden" onclick="qIdx++; renderQuestion();">${{qIdx === DATA.quiz.length - 1 ? "Finish & View Score" : "Next Question &rarr;"}}</button>`;
   timerId = setInterval(() => {{
     timeLeft--;
-    const tv = document.getElementById("tval");
-    const tb = document.getElementById("tbar");
+    const tv = document.getElementById("tval"), tb = document.getElementById("tbar");
     if (tv) tv.textContent = "Time Left: " + timeLeft + "s";
     if (timeLeft <= 10 && tb) tb.classList.add("timer-danger");
-    if (timeLeft <= 0) {{
-      clearInterval(timerId);
-      selectOpt(-1);
-    }}
+    if (timeLeft <= 0) {{ clearInterval(timerId); selectOpt(-1); }}
   }}, 1000);
 }}
 
 function selectOpt(chosen) {{
   if (answered) return;
-  answered = true;
-  clearInterval(timerId);
-  const q = DATA.quiz[qIdx];
-  const sk = q.skill || "General";
+  answered = true; clearInterval(timerId);
+  const q = DATA.quiz[qIdx], sk = q.skill || "General";
   if (!sessionSkills[sk]) sessionSkills[sk] = {{ correct: 0, total: 0 }};
   sessionSkills[sk].total++;
-  const btns = document.querySelectorAll(".opt-btn");
-  btns.forEach((b, i) => {{
+  document.querySelectorAll(".opt-btn").forEach((b, i) => {{
     b.disabled = true;
     if (i === q.answer_index) b.classList.add("correct");
     else if (i === chosen) b.classList.add("wrong");
   }});
-  if (chosen === q.answer_index) {{
-    score++;
-    sessionSkills[sk].correct++;
-  }}
+  if (chosen === q.answer_index) {{ score++; sessionSkills[sk].correct++; }}
   const exp = document.getElementById("exp");
   exp.style.display = "block";
   exp.innerHTML = (chosen === -1 ? "<strong>Time's up!</strong> " : "") + q.explanation;
@@ -512,43 +503,51 @@ showLesson(0);
 </html>
 """
 
+# Save both as main index.html AND as a permanent day-wise page (e.g., day-1.html)
 os.makedirs("docs", exist_ok=True)
 with open("docs/index.html", "w", encoding="utf-8") as f:
     f.write(portal_html)
+with open(f"docs/day-{day_num}.html", "w", encoding="utf-8") as f:
+    f.write(portal_html)
 
-# 5. Send Morning Email
+# 5. Send Morning Email (Supports multiple registered subscribers via SUBSCRIBERS_JSON secret)
 topics_li = "".join(f"<li>{t}</li>" for t in today_topics)
-news_html = "".join(
-    f"<li><b><a href='{n['link']}'>{n['title']}</a></b><br>{n['takeaway']}</li>"
-    for n in content["news_summary"]
-)
+news_html = "".join(f"<li><b><a href='{n['link']}'>{n['title']}</a></b><br>{n['takeaway']}</li>" for n in content["news_summary"])
 
-email_html = f"""
-<div style="font-family:sans-serif; max-width:620px; margin:0 auto; color:#0f172a; line-height:1.6;">
-  <h2 style="color:#2563eb;">{day_title} ({today})</h2>
-  <p><b>Level:</b> {level}</p>
-  <p>Good morning! Today's portal is live with <b>3 scratch-to-pro topics</b>, <b>beginner precautions & mini-project</b>, <b>My Dashboard</b>, and a <b>{total_q}-question timed quiz (1 min/question)</b>.</p>
-  <h3>Today's 3 Topics:</h3>
-  <ul>{topics_li}</ul>
-  <div style="margin:22px 0; text-align:center;">
-    <a href="{QUIZ_BASE_URL}/" style="display:inline-block; padding:14px 26px; background:#2563eb; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:16px;">
-      Open Today's Learning & Quiz Portal
-    </a>
-  </div>
-  <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;">
-  <h3>Past 24 Hours Data Science & AI News</h3>
-  <ul>{news_html}</ul>
-</div>
-"""
-
-msg = MIMEMultipart("alternative")
-msg["Subject"] = f"DS Daily Portal ({today}) - {day_title}"
-msg["From"] = GMAIL_USER
-msg["To"] = GMAIL_USER
-msg.attach(MIMEText(email_html, "html"))
+raw_subs = os.environ.get("SUBSCRIBERS_JSON", "").strip()
+subscribers = json.loads(raw_subs) if raw_subs else [{"email": GMAIL_USER, "start_date": str(START_DATE)}]
 
 with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
     server.login(GMAIL_USER, GMAIL_PASS)
-    server.send_message(msg)
+    for sub in subscribers:
+        sub_email = sub["email"].strip()
+        sub_start = datetime.date.fromisoformat(sub["start_date"])
+        if today < sub_start:
+            continue  # Registered today -> starts tomorrow!
+        sub_day = (today - sub_start).days + 1
+        target_file = f"day-{sub_day}.html" if os.path.exists(f"docs/day-{sub_day}.html") else "index.html"
+        portal_link = f"{QUIZ_BASE_URL}/{target_file}"
 
-print("Portal built & email sent!")
+        email_html = f"""
+        <div style="font-family:sans-serif; max-width:620px; margin:0 auto; color:#0f172a; line-height:1.6;">
+          <h2 style="color:#2563eb;">Your Day {sub_day} Learning Portal ({today})</h2>
+          <p>Good morning! Today's Data Analytics & Data Science portal is live with <b>3 topics</b>, <b>visual diagrams</b>, <b>beginner precautions & mini-project</b>, <b>MNC certifications</b>, and a <b>timed quiz</b>.</p>
+          <div style="margin:22px 0; text-align:center;">
+            <a href="{portal_link}" style="display:inline-block; padding:14px 26px; background:#2563eb; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:16px;">
+              Open Day {sub_day} Portal & Quiz
+            </a>
+          </div>
+          <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;">
+          <h3>Past 24 Hours Data Science & AI News</h3>
+          <ul>{news_html}</ul>
+        </div>
+        """
+        msg = MIMEMultipart("alternative")
+        msg["Subject"] = f"DS Daily Portal - Day {sub_day} ({today})"
+        msg["From"] = GMAIL_USER
+        msg["To"] = sub_email
+        msg.attach(MIMEText(email_html, "html"))
+        server.send_message(msg)
+        print(f"Sent Day {sub_day} to {sub_email}")
+
+print("All portals built & emails sent!")
