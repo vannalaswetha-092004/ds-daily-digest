@@ -8,29 +8,41 @@ GMAIL_USER = os.environ["GMAIL_USER"].strip()
 GMAIL_PASS = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
 QUIZ_BASE_URL = os.environ["QUIZ_BASE_URL"].strip().rstrip("/")
 
-# 1. Pick today's 3 topics & previous days' topics for cumulative revision
+# 1. Pick today's day number, topics, level, and scaling quiz counts
 START_DATE = datetime.date(2026, 12, 30)
 today = datetime.date.today()
 day_index = max(0, (today - START_DATE).days)
+day_num = day_index + 1
 
 with open("syllabus.json", encoding="utf-8") as f:
     syllabus = json.load(f)
 
 if day_index < len(syllabus):
     today_plan = syllabus[day_index]
-    day_title = f"Day {today_plan['day']}: {today_plan['title']}"
+    level = today_plan.get("level", "Foundation")
+    day_title = f"Day {day_num}: {today_plan['title']}"
     today_topics = today_plan["topics"]
 else:
-    day_title = f"Day {day_index + 1}: Advanced Production ML & MLOps"
+    level = "Pro (Production DS, MLOps & System Design)"
+    day_title = f"Day {day_num}: Applied Data Science, MLOps & Case Study"
     today_topics = [
-        f"Advanced ML System Design & Architecture #{day_index + 1}",
-        f"Model Evaluation, Drift Detection & Monitoring #{day_index + 1}",
-        f"Applied Deep Learning & GenAI Workflows #{day_index + 1}"
+        f"Real-World Data Science System Design & Architecture (Module {day_num})",
+        f"Model Deployment, Monitoring & Data Drift Handling (Module {day_num})",
+        f"End-to-End Business Case Study & Interview Thinking (Module {day_num})"
     ]
 
+# Collect ALL past topics up to yesterday for cumulative revision
 prev_topics = []
-for prev in syllabus[max(0, day_index - 3):day_index]:
+for prev in syllabus[:min(day_index, len(syllabus))]:
     prev_topics.extend(prev["topics"])
+
+# Scaling Quiz Logic: Starts at 15 Qs (10 today + 5 revision), scales up as level grows
+if day_num <= 15:
+    total_q, today_q, rev_q = (15, 15, 0) if day_num == 1 else (15, 10, 5)
+elif day_num <= 30:
+    total_q, today_q, rev_q = (18, 12, 6)
+else:
+    total_q, today_q, rev_q = (20, 13, 7)
 
 # 2. Fetch past 24 hours Data Science & AI news
 rss_url = "https://news.google.com/rss/search?q=(Data+Science+OR+Machine+Learning+OR+AI)+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
@@ -41,17 +53,20 @@ for item in root.findall("./channel/item")[:5]:
     news_items.append(f"- {item.find('title').text} ({item.find('link').text})")
 news_text = "\n".join(news_items)
 
-# 3. Generate detailed 3-topic lessons (with SVG visuals & YouTube picks) + 12-Q cumulative quiz
+# 3. Generate detailed beginner-friendly lessons + precautions + mini-project + scaling quiz
 prompt = f"""
-You are an expert Data Science & Analytics mentor teaching a learner from absolute scratch to advanced level in a 45-to-60 minute daily session.
+You are a patient, world-class Data Analytics & Data Science mentor teaching a B.Tech student who has ZERO practical experience.
+Explain concepts like teaching an absolute beginner first (simple analogies, zero jargon without explaining it), and then gradually build up to professional industry thinking.
+
 Today's Session: {day_title}
+Current Level: {level}
 Today's 3 Topics:
 1. {today_topics[0]}
 2. {today_topics[1]}
 3. {today_topics[2]}
 
-Previous Days' Topics (for cumulative revision in quiz):
-{json.dumps(prev_topics)}
+Past Topics Learned So Far (for cumulative revision):
+{json.dumps(prev_topics[-18:])}
 
 Past 24 Hours Raw News Headlines:
 {news_text}
@@ -61,25 +76,35 @@ Return ONLY valid JSON with this exact structure:
   "news_summary": [
     {{"title": "Short headline", "takeaway": "2-line crisp takeaway", "link": "url"}}
   ],
+  "beginner_precautions": [
+    "Practical precaution 1 for someone with zero hands-on experience on today's topics",
+    "Practical precaution 2 (common beginner trap to avoid)",
+    "How to think/manage this in a real company project"
+  ],
+  "mini_project": {{
+    "title": "Small, practical hands-on mini-project title based on today's topics",
+    "goal": "What you will build in 20-30 minutes",
+    "steps": ["Step 1", "Step 2", "Step 3"]
+  }},
   "lessons": [
     {{
       "topic": "Topic name",
-      "intuition": "Clear explanation starting from absolute zero (like explaining to a beginner) and building up to professional depth (HTML allowed: <p>, <ul>, <li>, <b>)",
-      "illustration_svg": "A clean, simple, well-labeled inline <svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'>...</svg> diagram visually illustrating this concept (boxes, arrows, charts, or flow). Use readable font sizes (12-14px) and soft colors (#eff6ff, #2563eb, #1e293b).",
-      "when_to_use": "Exact real-world Data Analyst / Data Scientist project use cases: where it works best and common beginner mistakes (HTML allowed)",
-      "code_example": "Clean, beginner-friendly commented Python or SQL code snippet demonstrating this concept (if conceptual, show a practical pseudocode/SQL/Python example)",
+      "intuition": "Explain from absolute scratch using a simple everyday analogy first, then build up to how Data Analysts/Scientists use it (HTML allowed: <p>, <ul>, <li>, <b>)",
+      "illustration_svg": "A clean, simple, well-labeled inline <svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'>...</svg> diagram visually illustrating this concept. Use readable 12-14px text and soft colors (#eff6ff, #2563eb, #1e293b).",
+      "when_to_use": "Exact real-world project use cases: where it works best and when NOT to use it (HTML allowed)",
+      "code_example": "Clean, heavily commented beginner-friendly Python, SQL, or Excel formula example demonstrating this concept",
       "youtube_recommendation": {{
-        "title": "Recommended YouTube video topic/title",
-        "channel": "Best trusted channel (e.g., StatQuest, Alex The Analyst, 3Blue1Brown, Luke Barousse, Krish Naik)",
-        "search_query": "Exact YouTube search query to find this best video"
+        "title": "Recommended YouTube video title/topic",
+        "channel": "Trusted channel (e.g., Alex The Analyst, StatQuest, Luke Barousse, 3Blue1Brown, Corey Schafer)",
+        "search_query": "Exact YouTube search query to find this video"
       }},
       "key_takeaways": ["Takeaway 1", "Takeaway 2", "Takeaway 3"]
     }}
   ],
   "quiz": [
     {{
-      "tag": "Today's Topic / Revision / Code Challenge",
-      "question": "Clear scenario, conceptual, or code question",
+      "tag": "Today's Topic / Past Revision / Code Challenge",
+      "question": "Clear conceptual, scenario, or code question",
       "code": "Optional short Python/SQL snippet if it's a code question, else empty string ''",
       "options": ["Option A", "Option B", "Option C", "Option D"],
       "answer_index": 0,
@@ -88,13 +113,12 @@ Return ONLY valid JSON with this exact structure:
   ]
 }}
 
-Rules:
+Strict Rules:
 - "lessons" MUST have 3 detailed objects (one for each of today's 3 topics).
-- Every lesson MUST include a valid, clean inline SVG diagram in "illustration_svg" and a "youtube_recommendation".
-- "quiz" MUST have 12 questions total:
-  - 8-9 questions from today's 3 topics.
-  - If previous topics exist, 3-4 questions MUST revise those previous topics.
-  - At least 4 questions MUST include a Python/SQL "code" snippet (e.g., predict output, spot the bug, or choose the right query/code).
+- "quiz" MUST have EXACTLY {total_q} questions total:
+  - First {today_q} questions MUST be from today's 3 topics (tag them "Today's Topic" or "Code Challenge").
+  - Remaining {rev_q} questions MUST revise the Past Topics Learned So Far (tag them "Past Revision").
+  - Include at least 4 code/query questions where appropriate for the level.
 - "news_summary" MUST have 4 items from the headlines above.
 """
 
@@ -126,15 +150,20 @@ if not res:
 
 content = json.loads(res["candidates"][0]["content"]["parts"][0]["text"])
 
-# Add safe YouTube search URLs for each lesson
 for lesson in content.get("lessons", []):
     yt = lesson.get("youtube_recommendation", {})
-    q = urllib.parse.quote_plus(yt.get("search_query", lesson["topic"] + " data science"))
+    q = urllib.parse.quote_plus(yt.get("search_query", lesson["topic"] + " explained simply"))
     yt["url"] = f"https://www.youtube.com/results?search_query={q}"
 
-safe_json = json.dumps({"day_title": day_title, "date": str(today), **content}).replace("</", "<\\/")
+safe_json = json.dumps({
+    "day_title": day_title,
+    "level": level,
+    "date": str(today),
+    "total_q": total_q,
+    **content
+}).replace("</", "<\\/")
 
-# 4. Build interactive single-page portal (Lessons + Visuals + YouTube + 1-Min Timed Quiz)
+# 4. Build Interactive Single-Page Learning & Timed Quiz Portal
 portal_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -159,6 +188,8 @@ portal_html = f"""<!DOCTYPE html>
   .svg-box svg {{ max-width: 100%; height: auto; }}
   .yt-box {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #fef2f2; border: 1px solid #fecaca; padding: 14px 16px; border-radius: 10px; margin: 16px 0; }}
   .yt-btn {{ display: inline-block; padding: 9px 16px; background: #dc2626; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }}
+  .warn-box {{ background: #fffbeb; border: 1px solid #fde68a; padding: 16px; border-radius: 10px; margin-bottom: 16px; }}
+  .proj-box {{ background: #f0fdf4; border: 1px solid #bbf7d0; padding: 16px; border-radius: 10px; }}
   pre {{ background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }}
   .badge {{ display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px; }}
   .timer-bar {{ display: flex; justify-content: space-between; align-items: center; background: #eff6ff; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 700; }}
@@ -176,18 +207,21 @@ portal_html = f"""<!DOCTYPE html>
 <div class="container">
   <header>
     <h1 id="page-title"></h1>
-    <p>45–60 Min Foundation-to-Advanced Session &bull; Visual Diagrams &bull; Curated Videos &bull; 12-Q Timed Quiz</p>
+    <p id="page-sub"></p>
   </header>
   <div class="tabs" id="tabs"></div>
   <div id="lesson-view" class="card"></div>
+  <div id="practice-view" class="card hidden"></div>
   <div id="quiz-view" class="card hidden"></div>
 </div>
 <script>
 const DATA = {safe_json};
 document.getElementById("page-title").textContent = DATA.day_title + " (" + DATA.date + ")";
+document.getElementById("page-sub").textContent = DATA.level + " • 3 Topics • Mini-Project • " + DATA.quiz.length + "-Min Timed Quiz";
 
 const tabsEl = document.getElementById("tabs");
 const lessonView = document.getElementById("lesson-view");
+const practiceView = document.getElementById("practice-view");
 const quizView = document.getElementById("quiz-view");
 
 DATA.lessons.forEach((l, i) => {{
@@ -197,6 +231,12 @@ DATA.lessons.forEach((l, i) => {{
   b.onclick = () => showLesson(i, b);
   tabsEl.appendChild(b);
 }});
+
+const pracTab = document.createElement("button");
+pracTab.className = "tab-btn";
+pracTab.textContent = "Precautions & Project";
+pracTab.onclick = () => showPractice(pracTab);
+tabsEl.appendChild(pracTab);
 
 const quizTab = document.createElement("button");
 quizTab.className = "tab-btn";
@@ -209,20 +249,25 @@ function setActive(btn) {{
   btn.classList.add("active");
 }}
 
+function hideAll() {{
+  clearInterval(timerId);
+  lessonView.classList.add("hidden");
+  practiceView.classList.add("hidden");
+  quizView.classList.add("hidden");
+}}
+
 function escapeHtml(s) {{
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }}
 
 function showLesson(idx, btn) {{
-  clearInterval(timerId);
+  hideAll();
   if (btn) setActive(btn);
-  quizView.classList.add("hidden");
   lessonView.classList.remove("hidden");
   const l = DATA.lessons[idx];
   const yt = l.youtube_recommendation || {{}};
-  const nextBtn = idx < DATA.lessons.length - 1
-    ? `<button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{idx+1}}].click()">Next: Topic ${{idx+2}} &rarr;</button>`
-    : `<button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{DATA.lessons.length}}].click()">Start Timed Quiz &rarr;</button>`;
+  const nextIdx = idx + 1;
+  const nextLabel = idx < DATA.lessons.length - 1 ? `Next: Topic ${{idx+2}} &rarr;` : `Next: Precautions & Mini-Project &rarr;`;
 
   lessonView.innerHTML = `
     <span class="badge">Topic ${{idx+1}} of ${{DATA.lessons.length}}</span>
@@ -232,33 +277,52 @@ function showLesson(idx, btn) {{
     ${{l.illustration_svg ? `<h3>Visual Illustration</h3><div class="svg-box">${{l.illustration_svg}}</div>` : ""}}
     <h3>When to Use What (Real-World Use Cases)</h3>
     <div>${{l.when_to_use}}</div>
-    <h3>Code in Practice</h3>
+    <h3>Code / Example in Practice</h3>
     <pre><code>${{escapeHtml(l.code_example)}}</code></pre>
     ${{yt.url ? `
       <div class="yt-box">
         <div>
           <strong>Recommended Video:</strong> ${{yt.title || l.topic}}<br>
-          <span style="font-size:0.85rem;color:#64748b;">Channel: ${{yt.channel || "Top Data Science Educators"}}</span>
+          <span style="font-size:0.85rem;color:#64748b;">Channel: ${{yt.channel || "Top Data Educators"}}</span>
         </div>
         <a class="yt-btn" href="${{yt.url}}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
       </div>` : ""}}
     <h3>Key Takeaways</h3>
     <ul>${{l.key_takeaways.map(t => `<li>${{t}}</li>`).join("")}}</ul>
-    ${{nextBtn}}
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{nextIdx}}].click()">${{nextLabel}}</button>
+  `;
+}}
+
+function showPractice(btn) {{
+  hideAll();
+  if (btn) setActive(btn);
+  practiceView.classList.remove("hidden");
+  const mp = DATA.mini_project || {{}};
+  practiceView.innerHTML = `
+    <h2>Zero-Experience Guide & Mini-Project</h2>
+    <div class="warn-box">
+      <h3 style="margin-top:0;color:#b45309;">Precautions for Beginners (Zero Practical Experience)</h3>
+      <ul>${{(DATA.beginner_precautions || []).map(p => `<li>${{p}}</li>`).join("")}}</ul>
+    </div>
+    <div class="proj-box">
+      <h3 style="margin-top:0;color:#15803d;">Today's Hands-On Mini-Project: ${{mp.title || ""}}</h3>
+      <p><strong>Goal:</strong> ${{mp.goal || ""}}</p>
+      <ol>${{(mp.steps || []).map(s => `<li>${{s}}</li>`).join("")}}</ol>
+    </div>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${{DATA.lessons.length + 1}}].click()">Start Timed Quiz &rarr;</button>
   `;
 }}
 
 let qIdx = 0, score = 0, timeLeft = 60, timerId = null, answered = false;
 
 function showQuizIntro(btn) {{
-  clearInterval(timerId);
+  hideAll();
   if (btn) setActive(btn);
-  lessonView.classList.add("hidden");
   quizView.classList.remove("hidden");
   quizView.innerHTML = `
-    <h2>Cumulative Timed Quiz</h2>
-    <p><strong>${{DATA.quiz.length}} Questions</strong> covering today's 3 topics, previous days' revision, and code challenges.</p>
-    <p><strong>Timer:</strong> 60 seconds per question. Once you click Start, the timer begins immediately.</p>
+    <h2>Cumulative Timed Quiz (${{DATA.quiz.length}} Questions / ${{DATA.quiz.length}} Minutes)</h2>
+    <p>Covers today's 3 topics plus spaced-repetition revision from past days.</p>
+    <p><strong>Timer:</strong> 60 seconds per question. Once you click Start, the countdown begins immediately.</p>
     <button class="action-btn" onclick="startQuiz()">Start Quiz Now</button>
   `;
 }}
@@ -338,7 +402,7 @@ os.makedirs("docs", exist_ok=True)
 with open("docs/index.html", "w", encoding="utf-8") as f:
     f.write(portal_html)
 
-# 5. Send crisp email with today's 3 topics, Past 24h News & Portal link
+# 5. Send Morning Email
 topics_li = "".join(f"<li>{t}</li>" for t in today_topics)
 news_html = "".join(
     f"<li><b><a href='{n['link']}'>{n['title']}</a></b><br>{n['takeaway']}</li>"
@@ -348,7 +412,8 @@ news_html = "".join(
 email_html = f"""
 <div style="font-family:sans-serif; max-width:620px; margin:0 auto; color:#0f172a; line-height:1.6;">
   <h2 style="color:#2563eb;">{day_title} ({today})</h2>
-  <p>Good morning! Today's 45–60 min Data Science & Analytics portal is live with <b>3 detailed topics</b>, <b>visual diagrams</b>, <b>curated YouTube videos</b>, and a <b>12-question timed quiz (1 min/question)</b>.</p>
+  <p><b>Level:</b> {level}</p>
+  <p>Good morning! Today's portal is live with <b>3 scratch-to-pro topics</b>, <b>beginner precautions & mini-project</b>, and a <b>{total_q}-question timed quiz (1 min/question)</b>.</p>
   <h3>Today's 3 Topics:</h3>
   <ul>{topics_li}</ul>
   <div style="margin:22px 0; text-align:center;">
