@@ -1,65 +1,92 @@
 [
   {
     "day": 1,
-    "title": "Python & Data Foundations",
+    "title": "Welcome to Data: Roles & Lifecycle",
     "topics": [
-      "NumPy Vectorization vs Python Loops & Broadcasting",
-      "Pandas Indexing (loc, iloc), Filtering & GroupBy Aggregations",
-      "Data Types, Memory Optimization & Handling Missing Values (MCAR, MAR, MNAR)"
+      "Data Analyst vs Data Scientist vs Data Engineer: Roles, Tools & Daily Work",
+      "The End-to-End Data Lifecycle: Collection, Cleaning, Analysis, Modeling & Deployment",
+      "Types of Data: Structured vs Unstructured, Qualitative vs Quantitative & Measurement Scales"
     ]
   },
   {
     "day": 2,
-    "title": "EDA & Statistical Thinking",
+    "title": "Thinking in Tables: Databases & SQL Basics",
     "topics": [
-      "Descriptive Stats: Mean vs Median, Variance, Skewness & Kurtosis",
-      "Outlier Detection: IQR, Z-Score & Isolation Forest",
-      "Probability Distributions: Normal, Binomial, Poisson & Central Limit Theorem"
+      "Relational Databases: Tables, Primary Keys, Foreign Keys & Schemas",
+      "Core SQL Queries: SELECT, WHERE, ORDER BY, LIMIT & Filtering Logic",
+      "SQL Aggregations: COUNT, SUM, AVG, GROUP BY & HAVING vs WHERE"
     ]
   },
   {
     "day": 3,
-    "title": "Hypothesis Testing & A/B Testing",
+    "title": "Intermediate SQL for Analysts & Scientists",
     "topics": [
-      "p-values, Confidence Intervals, Type I & Type II Errors",
-      "t-test, Chi-Square Test & ANOVA (When to Use Which)",
-      "A/B Testing in Production: Sample Size, Power Analysis & Peeking Problem"
+      "SQL Joins Visually Explained: INNER, LEFT, RIGHT & FULL OUTER JOIN",
+      "Subqueries vs Common Table Expressions (CTEs) for Readable Queries",
+      "Window Functions: ROW_NUMBER, RANK, DENSE_RANK & Running Totals"
     ]
   },
   {
     "day": 4,
-    "title": "Feature Engineering & Preprocessing",
+    "title": "Python from Scratch for Data",
     "topics": [
-      "Feature Scaling: StandardScaler vs MinMaxScaler vs RobustScaler",
-      "Categorical Encoding: One-Hot, Ordinal, Target Encoding & Data Leakage",
-      "Feature Selection: Filter, Wrapper (RFE) & Embedded (L1/Tree) Methods"
+      "Python Basics: Variables, Data Types, Lists, Tuples, Sets & Dictionaries",
+      "Control Flow & Functions: Loops, List Comprehensions & Lambda Functions",
+      "Working with Files (CSV/JSON) & Writing Clean, Reusable Python Scripts"
     ]
   },
   {
     "day": 5,
-    "title": "Core Supervised Learning",
+    "title": "Data Manipulation with NumPy & Pandas",
     "topics": [
-      "Linear Regression: OLS Assumptions, Multicollinearity (VIF) & Residual Analysis",
-      "Regularization: Ridge (L2) vs Lasso (L1) vs ElasticNet",
-      "Logistic Regression: Log-Odds, Sigmoid, Decision Boundary & Threshold Tuning"
+      "NumPy Arrays: Why Vectorization Beats Python Loops & Broadcasting",
+      "Pandas Foundations: Series, DataFrames, loc/iloc & Conditional Filtering",
+      "Data Cleaning in Pandas: Handling Missing Values, Duplicates & Data Types"
     ]
   },
   {
     "day": 6,
-    "title": "Tree-Based Models & Ensembling",
+    "title": "Exploratory Data Analysis (EDA) & Storytelling",
     "topics": [
-      "Decision Trees: Gini Impurity, Entropy, Information Gain & Pruning",
-      "Bagging & Random Forest: OOB Error, Feature Importance & Variance Reduction",
-      "Boosting: XGBoost vs LightGBM vs CatBoost (When to Use Which)"
+      "Descriptive Statistics: Mean vs Median, Variance, Standard Deviation & Percentiles",
+      "Choosing the Right Chart: Histograms, Boxplots, Scatter Plots & Heatmaps",
+      "Spotting Outliers, Skewness & Translating Charts into Business Insights"
     ]
   },
   {
     "day": 7,
-    "title": "Model Evaluation & Imbalanced Data",
+    "title": "Probability & Statistical Inference",
     "topics": [
-      "Cross-Validation: K-Fold, Stratified K-Fold & TimeSeriesSplit",
-      "Classification Metrics: Precision, Recall, F1, ROC-AUC vs PR-AUC",
-      "Handling Imbalanced Datasets: Class Weights, SMOTE & Threshold Moving"
+      "Probability Basics, Conditional Probability & Bayes' Theorem Intuition",
+      "Key Distributions: Normal, Binomial, Poisson & Central Limit Theorem",
+      "Hypothesis Testing: p-values, Confidence Intervals, Type I & Type II Errors"
+    ]
+  },
+  {
+    "day": 8,
+    "title": "A/B Testing & Experimentation",
+    "topics": [
+      "Choosing the Right Test: t-test vs Chi-Square vs ANOVA",
+      "Designing an A/B Test: Control vs Treatment, Sample Size & Power Analysis",
+      "Common A/B Testing Pitfalls: Peeking Problem, Novelty Effect & Simpson's Paradox"
+    ]
+  },
+  {
+    "day": 9,
+    "title": "Machine Learning Foundations",
+    "topics": [
+      "Supervised vs Unsupervised vs Reinforcement Learning with Real Use Cases",
+      "Train-Validation-Test Split, Cross-Validation & Preventing Data Leakage",
+      "Bias-Variance Tradeoff: Underfitting vs Overfitting Visually Explained"
+    ]
+  },
+  {
+    "day": 10,
+    "title": "Feature Engineering & Supervised Models",
+    "topics": [
+      "Feature Scaling (Standard vs MinMax) & Encoding (One-Hot vs Target Encoding)",
+      "Linear & Logistic Regression: Intuition, Assumptions & Regularization (L1/L2)",
+      "Tree-Based Models: Decision Trees, Random Forest vs XGBoost vs LightGBM"
     ]
   }
 ]
