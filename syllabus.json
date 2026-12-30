@@ -1,7 +1,65 @@
 [
-  "Day 1: Data Cleaning, Missing Value Imputation & Outlier Handling",
-  "Day 2: Feature Scaling, Encoding (One-Hot vs Target vs Ordinal) & Feature Selection",
-  "Day 3: Linear vs Logistic Regression - Assumptions & When NOT to Use Them",
-  "Day 4: Decision Trees, Random Forest vs XGBoost vs LightGBM",
-  "Day 5: Imbalanced Datasets & Evaluation Metrics (PR-AUC vs ROC-AUC vs F1)"
+  {
+    "day": 1,
+    "title": "Python & Data Foundations",
+    "topics": [
+      "NumPy Vectorization vs Python Loops & Broadcasting",
+      "Pandas Indexing (loc, iloc), Filtering & GroupBy Aggregations",
+      "Data Types, Memory Optimization & Handling Missing Values (MCAR, MAR, MNAR)"
+    ]
+  },
+  {
+    "day": 2,
+    "title": "EDA & Statistical Thinking",
+    "topics": [
+      "Descriptive Stats: Mean vs Median, Variance, Skewness & Kurtosis",
+      "Outlier Detection: IQR, Z-Score & Isolation Forest",
+      "Probability Distributions: Normal, Binomial, Poisson & Central Limit Theorem"
+    ]
+  },
+  {
+    "day": 3,
+    "title": "Hypothesis Testing & A/B Testing",
+    "topics": [
+      "p-values, Confidence Intervals, Type I & Type II Errors",
+      "t-test, Chi-Square Test & ANOVA (When to Use Which)",
+      "A/B Testing in Production: Sample Size, Power Analysis & Peeking Problem"
+    ]
+  },
+  {
+    "day": 4,
+    "title": "Feature Engineering & Preprocessing",
+    "topics": [
+      "Feature Scaling: StandardScaler vs MinMaxScaler vs RobustScaler",
+      "Categorical Encoding: One-Hot, Ordinal, Target Encoding & Data Leakage",
+      "Feature Selection: Filter, Wrapper (RFE) & Embedded (L1/Tree) Methods"
+    ]
+  },
+  {
+    "day": 5,
+    "title": "Core Supervised Learning",
+    "topics": [
+      "Linear Regression: OLS Assumptions, Multicollinearity (VIF) & Residual Analysis",
+      "Regularization: Ridge (L2) vs Lasso (L1) vs ElasticNet",
+      "Logistic Regression: Log-Odds, Sigmoid, Decision Boundary & Threshold Tuning"
+    ]
+  },
+  {
+    "day": 6,
+    "title": "Tree-Based Models & Ensembling",
+    "topics": [
+      "Decision Trees: Gini Impurity, Entropy, Information Gain & Pruning",
+      "Bagging & Random Forest: OOB Error, Feature Importance & Variance Reduction",
+      "Boosting: XGBoost vs LightGBM vs CatBoost (When to Use Which)"
+    ]
+  },
+  {
+    "day": 7,
+    "title": "Model Evaluation & Imbalanced Data",
+    "topics": [
+      "Cross-Validation: K-Fold, Stratified K-Fold & TimeSeriesSplit",
+      "Classification Metrics: Precision, Recall, F1, ROC-AUC vs PR-AUC",
+      "Handling Imbalanced Datasets: Class Weights, SMOTE & Threshold Moving"
+    ]
+  }
 ]
