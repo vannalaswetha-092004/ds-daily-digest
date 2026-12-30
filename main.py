@@ -2,10 +2,10 @@ import os, json, smtplib, datetime, requests, xml.etree.ElementTree as ET
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
-GEMINI_KEY = os.environ["GEMINI_API_KEY"]
-GMAIL_USER = os.environ["GMAIL_USER"]
-GMAIL_PASS = os.environ["GMAIL_APP_PASSWORD"]
-QUIZ_BASE_URL = os.environ["QUIZ_BASE_URL"].rstrip("/")
+GEMINI_KEY = os.environ["GEMINI_API_KEY"].strip()
+GMAIL_USER = os.environ["GMAIL_USER"].strip()
+GMAIL_PASS = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
+QUIZ_BASE_URL = os.environ["QUIZ_BASE_URL"].strip().rstrip("/")
 
 # 1. Pick today's topic based on day count (starts from repo start date)
 START_DATE = datetime.date(2026, 12, 31)
