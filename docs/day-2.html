@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2: Thinking Like a Data Analyst - DS Daily Portal</title>
+<style>
+  :root { --primary: #2563eb; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; line-height: 1.65; }
+  .container { max-width: 900px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  header p { margin: 0; opacity: 0.92; font-size: 0.9rem; }
+  .reg-btn { background: #fff; color: #1d4ed8; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab-btn { padding: 10px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .card { background: var(--card); padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  h2 { margin-top: 0; color: #1e293b; font-size: 1.3rem; }
+  h3 { color: var(--primary); font-size: 1.04rem; margin-top: 20px; }
+  .svg-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin: 14px 0; text-align: center; overflow-x: auto; }
+  .svg-box svg { max-width: 100%; height: auto; }
+  .yt-box { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #fef2f2; border: 1px solid #fecaca; padding: 14px 16px; border-radius: 10px; margin: 16px 0; }
+  .yt-btn { display: inline-block; padding: 9px 16px; background: #dc2626; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
+  .warn-box { background: #fffbeb; border: 1px solid #fde68a; padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+  .proj-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 16px; border-radius: 10px; }
+  .cert-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .cert-link { padding: 8px 14px; background: var(--primary); color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 0.85rem; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; background: #dbeafe; color: #1d4ed8; margin-bottom: 8px; }
+  .timer-bar { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 700; }
+  .timer-danger { background: #fee2e2; color: #b91c1c; }
+  .opt-btn { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 2px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.96rem; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .exp-box { background: #f1f5f9; padding: 12px 14px; border-left: 4px solid var(--primary); border-radius: 6px; margin-top: 12px; display: none; }
+  .action-btn { margin-top: 14px; padding: 11px 20px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+  .hidden { display: none; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: #eff6ff; padding: 16px; border-radius: 10px; text-align: center; border: 1px solid #bfdbfe; }
+  .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+  .skill-row { margin-bottom: 12px; }
+  .skill-head { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+  .bar-bg { background: #e2e8f0; height: 10px; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .strong { background: #16a34a; }
+  .mid { background: #f59e0b; }
+  .weak { background: #dc2626; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 id="page-title"></h1>
+      <p id="page-sub"></p>
+    </div>
+    <a id="reg-link" class="reg-btn" target="_blank" rel="noopener">Register for Daily 5 AM Course</a>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div id="lesson-view" class="card"></div>
+  <div id="practice-view" class="card hidden"></div>
+  <div id="quiz-view" class="card hidden"></div>
+  <div id="dash-view" class="card hidden"></div>
+  <div id="career-view" class="card hidden"></div>
+</div>
+<script>
+const DATA = {"day_title": "Day 2: Thinking Like a Data Analyst", "level": "Beginner (Data Analyst Foundation)", "date": "2026-12-31", "total_q": 15, "register_url": "https://docs.google.com/forms/d/e/1FAIpQLSeL71KmJmNjGmbmlqgbPIvK0Q4cNxTkiiz_ogJece1R3nbT2g/viewform?usp=publish-editor", "career": {"mnc_certs": [{"name": "Google Data Analytics Professional Certificate", "org": "Google (Coursera)", "best_for": "Data Analyst Foundations (SQL, Spreadsheets, R, Tableau)", "url": "https://www.coursera.org/professional-certificates/google-data-analytics"}, {"name": "Microsoft Certified: Power BI Data Analyst Associate (PL-300)", "org": "Microsoft", "best_for": "Industry-recognized BI & Dashboarding credential", "url": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"}, {"name": "IBM Data Science Professional Certificate", "org": "IBM (Coursera)", "best_for": "Python, SQL, Data Visualization & Intro to ML", "url": "https://www.coursera.org/professional-certificates/ibm-data-science"}, {"name": "AWS Certified Machine Learning - Specialty / AI Practitioner", "org": "Amazon Web Services", "best_for": "Cloud ML & Production Deployment", "url": "https://aws.amazon.com/certification/"}], "forage_sims": [{"name": "Data Visualisation: Empowering Business with Effective Insights", "org": "Tata Group (Forage)", "duration": "3\u20134 Hours (Free)", "url": "https://www.theforage.com/simulations/tata/data-visualisation-p5xo"}, {"name": "Power BI Job Simulation", "org": "PwC Switzerland (Forage)", "duration": "3\u20134 Hours (Free)", "url": "https://www.theforage.com/simulations/pwc-ch/power-bi-cqxg"}, {"name": "Data Science Job Simulation", "org": "BCG X (Forage)", "duration": "4\u20135 Hours (Free)", "url": "https://www.theforage.com/simulations/bcg/data-science-ccxo"}, {"name": "Data Analytics and Visualization Job Simulation", "org": "Accenture North America (Forage)", "duration": "3\u20134 Hours (Free)", "url": "https://www.theforage.com/simulations/accenture-nam/data-analytics-mmlb"}]}, "news_summary": [{"title": "Skillovilla Introduces AI Agent Development in Its Data Analytics and Data Science Curriculum", "takeaway": "Edtech platforms are quickly integrating advanced AI agent workflows into data curriculums, shifting expectations for modern data professionals.", "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNT0ZBaXIzVXB2N2V1c3BHWHQ2RnFNNWtsT3gzc1BzX0lBamF6YkVQR0p4V1BZQ2pPNFZRSWEtX2w4M3B0MXV1UkFmamRfSHppVm9Jb2doc2ktcXZ2dGNsTXFtWm10ZmtSaDA5ZTJBaHZvR3o0WThuUndwTnlVbE40VW9Xd0xoWmo3Yk03ZkJkaVp4bDkxdDIzU0pyQ21uUkZfamlDcm9KNXJRSGlEUXFPZ1Z5VTV0a3pJYkU3bTI3UzY5Ym1JVE5VX29HVVlEQm5oN2g0eWJhNDlqdw?oc=5"}, {"title": "B.E. Artificial Intelligence and Machine Learning: Scope and Career Opportunities", "takeaway": "Academic programs continue to formalize pathways combining core data engineering, machine learning, and AI application development.", "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOQWpBSlU3RkV5VmJpUFZ6MVgxU0E1U2Q1N2UwUDNrSnBxZUtjNWtISG1nNWpnX2wteUFzcXFCZmcwNEYySlZIUjVCYktiTnpkRTY3QTJqNE9ndy1JQWxTMTNPNnpYZVJybm1HVENHSXJJQ0dET0JCUjRjeWl5M2hWZTNkemFZQ2w5UHZoUHY1YXFEcVlSbEdGbENtTHk4Nm9mZWRsLWdtNE5aTjc3SGtLdUo5RVFoc2NYT09UZzRqZEs2N3VVLTZQMFBLNjRnU3lLeDg4?oc=5"}, {"title": "I Thought Data Engineering Was Just Writing Scripts. I Was Wrong", "takeaway": "Industry practitioners emphasize that true data engineering requires robust system design, architecture thinking, and data reliability governance.", "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPU2NKa2JSZDc1bkVYM04tc3lKUWpVaEp1SmFoY28wNEpsVUdmbDdCcXpTYzVDS2dDOGl6WkhHMUs2R3FFM1lBZEZoVWhEcFpMeWdCT292SnBnZG1UX01fR3lLT25zLUl2WU9ncG9HZUZCY3VoRnVDZUFWUzJmRUZxUmNCbWdDZDdWS0JjeWc2eF9HazdqVXZMNy00OA?oc=5"}, {"title": "Meet Sarah Bradley, Who Became a Nasdaq Director of Data Science and AI at Just 25", "takeaway": "Rapid leadership growth in financial data science highlights the high impact of applying machine learning models to real-time market data.", "link": "https://news.google.com/rss/articles/CBMipwNBVV95cUxQLVRJcnVEMDlid0JuRWVwXzFvdThnTTBBbVRqWTI3UzI0V2ZqRHkyZmJFeWdHMlE5dHdveE5abGtHU29LNXJvczdmLWI0YzFWQXh3aS1YMEZKd1lzMElUeGVGX25IR2NNOEt1NTl4a3pZRll5SHJxenRkRUJVXzJfLVlZY192V2RIU1V2bG1Fa2ZUV2NlbWktM0NlbWttdTBaZUVSYy1vNHh4cnJna2R2s09uOGdQUWp6bFllekF5ZjNyb3k0THlmbnFCd0ZkN3dZcEhkdllXdC1taVVEV3BPYUU5V0tFTVBMLTM4bnRpenh1SWdMVFJadUxfWUtmUVExaDh2aWZkdEhrbGhxTy01NTUyaTVGNDM0cHJiQUpHV3B4YkRmckM0UU9LajVfZlJ4WUk2Tndmd2NoQ3o2RS1UdFBNaGdpM3ZNa2dfdzNieHljMUJubWJYcWhkV1A4REwzU2tfSTZSaGFWVGh4clI1cC01VXRXSEZMSjVOTGVtWXF3THM5ZHFicXAwdUl6V2NoMmZGUUtYY0R3MkZvbHBsLWNwUG9waWdMWnRDVVHSAawDQVVfeXFMUFZtQWlCTXczU0czbHU3T2NxMklZR3doQ3lwbHBHanltQnpDQ2xRcDlHeFNnbGpFN21fb0lGLWVRSWVHX3Z0VUtOUDkyRy1sSEQzQVVHcElUQ00ybkp1eDVnRi1CQnlhTFc3MUJzVGFJYmppY1NURzRvZjE0MERLbERwb3ZXNDVKNGx0ejVGQjF1SkhrS1o5TkQ4cThaVlY1anpmWDhSN0dXVzdNenIzZ28zc3cxdHNjZ1BGVFZwN252d2twTklCX3FRcTBFYnl1bjVmd2NOc3Z5a085d2ZCSk1VTHVwdnVmZm1lVmRhaXpzQ0o3aWFVeG1qeGUtbkkydHl5MnlsekpYOEJzNlVUX2E3eUhMNDdZV3B1cTVGaDVKcG8zLXZ3alphejg5clpDMGQ3S1FZbzZRY25GUWgxTHFZUG9JMWdkMDZKRENkUF9yR29naFhaT2w3bTBCSGExM1NFVXdKNjBMdGxlVDE2a0Nfb1gxaXROakl2Nk1jTkE5bl9WX2hYZGNPY0s1RzBsQU10bm5kQ2VsSnJrMHI4MFFsemROOFBZdm1qSGY?oc=5"}], "beginner_precautions": ["Never perform complex VLOOKUP or Pivot Tables without first verifying whether your columns contain leading/trailing spaces that break exact matches.", "Avoid the trap of jumping into data analysis tools without writing down your core business question\u2014otherwise, you will waste hours wandering through charts without finding insights.", "In a corporate environment, always confirm the business definitions of metrics (e.g., 'What exactly counts as an active user?') with stakeholders before building summaries."], "mini_project": {"title": "E-Commerce Sales Performance & Customer Lookup Tool", "goal": "Build an Excel/Google Sheets dashboard using sorting, filtering, Pivot Tables, and VLOOKUP to analyze mock online store transactions.", "steps": ["Create a mock dataset with columns: Order_ID, Date, Customer_Name, Category, Region, and Sales_Amount.", "Use Sorting and Filtering to find the top 5 highest sales transactions in the Electronics category.", "Build a Pivot Table to summarize total sales by Region and Category.", "Set up a VLOOKUP sheet where typing an Order_ID automatically fetches the corresponding Customer_Name and Sales_Amount."]}, "lessons": [{"topic": "Types of Data & Measurement Scales (Numerical, Categorical, Time-Series)", "intuition": "<p>Imagine organizing a massive closet full of random items. If you just throw everything in a pile, you can't find anything. But if you separate clothes by size (Numerical), color or fabric type (Categorical), and the season or year you bought them (Time-Series), everything becomes easy to manage and analyze!<\/p><p>Data Analysts encounter different data types everywhere. <b>Numerical data<\/b> measures quantities (like salary, age, or weight) where math makes sense. <b>Categorical data<\/b> groups items into buckets or labels (like department name, shirt size, or yes/no). <b>Time-Series data<\/b> tracks how values change sequentially over time (like daily stock prices or monthly website traffic).<\/p>", "illustration_svg": "<svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'><rect width='640' height='220' fill='#eff6ff'/><g transform='translate(40,30)'><rect width='160' height='140' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='80' y='30' text-anchor='middle' font-weight='bold' font-size='14' fill='#1e293b'>Numerical<\/text><text x='80' y='70' text-anchor='middle' font-size='12' fill='#475569'>Age, Salary<\/text><text x='80' y='100' text-anchor='middle' font-size='12' fill='#475569'>Math allowed (+ -)<\/text><\/g><g transform='translate(240,30)'><rect width='160' height='140' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='80' y='30' text-anchor='middle' font-weight='bold' font-size='14' fill='#1e293b'>Categorical<\/text><text x='80' y='70' text-anchor='middle' font-size='12' fill='#475569'>City, Department<\/text><text x='80' y='100' text-anchor='middle' font-size='12' fill='#475569'>Group & Count<\/text><\/g><g transform='translate(440,30)'><rect width='160' height='140' rx='8' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='80' y='30' text-anchor='middle' font-weight='bold' font-size='14' fill='#1e293b'>Time-Series<\/text><text x='80' y='70' text-anchor='middle' font-size='12' fill='#475569'>Daily Sales, Temp<\/text><text x='80' y='100' text-anchor='middle' font-size='12' fill='#475569'>Sequential Trends<\/text><\/g><\/svg>", "when_to_use": "Use numerical data for averages and regressions, categorical data for segmentation and pie charts, and time-series for forecasting trends. Do NOT perform arithmetic on numerical IDs (like phone numbers or zip codes) because they act as categories.", "code_example": "# Python Pandas example checking data types\nimport pandas as pd\n\ndata = {\n    'Customer_ID': [101, 102, 103], # Categorical/ID\n    'Age': [25, 34, 45],            # Numerical\n    'Join_Date': ['2023-01-01', '2023-05-12', '2023-11-20'], # Time-Series\n    'Plan': ['Basic', 'Pro', 'Enterprise'] # Categorical\n}\ndf = pd.DataFrame(data)\nprint(df.dtypes)", "youtube_recommendation": {"title": "Types of Data in Statistics", "channel": "StatQuest with Josh Starmer", "search_query": "StatQuest types of data categorical numerical", "url": "https://www.youtube.com/results?search_query=StatQuest+types+of+data+categorical+numerical"}, "key_takeaways": ["Numerical data lets you perform mathematical calculations like averages and sums.", "Categorical data represents groups, labels, or qualitative properties.", "Time-Series data tracks chronological points to spot seasonal patterns and trends."]}, {"topic": "How to Frame Business Questions Before Touching Data", "intuition": "<p>Imagine walking into a massive grocery store with a shopping cart, but you have no idea what you want to cook for dinner. You will wander aimlessly down every aisle, pick up random items, and leave with a cart full of snacks you didn't need. That is what analyzing data without a business question looks like!<\/p><p>Data Analysts never start by opening spreadsheets or writing SQL queries. They start by asking stakeholders: <i>'What exact problem are we trying to solve?'<\/i> or <i>'What decision will this data help us make?'<\/i> Framing the question first keeps your analysis sharp, fast, and directly tied to business value.<\/p>", "illustration_svg": "<svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'><rect width='640' height='220' fill='#eff6ff'/><g transform='translate(50,40)'><rect width='150' height='120' rx='8' fill='#2563eb'/><text x='75' y='55' text-anchor='middle' font-weight='bold' font-size='14' fill='#ffffff'>1. Business Goal<\/text><text x='75' y='85' text-anchor='middle' font-size='12' fill='#e2e8f0'>Why are we doing this?<\/text><\/g><path d='M210 100 L260 100' stroke='#1e293b' stroke-width='3' marker-end='url(#arrow)'/><g transform='translate(270,40)'><rect width='150' height='120' rx='8' fill='#2563eb'/><text x='75' y='55' text-anchor='middle' font-weight='bold' font-size='14' fill='#ffffff'>2. Key Metric<\/text><text x='75' y='85' text-anchor='middle' font-size='12' fill='#e2e8f0'>What to measure?<\/text><\/g><path d='M430 100 L480 100' stroke='#1e293b' stroke-width='3'/><g transform='translate(490,40)'><rect width='100' height='120' rx='8' fill='#1e293b'/><text x='50' y='65' text-anchor='middle' font-weight='bold' font-size='14' fill='#ffffff'>Action<\/text><\/g><\/svg>", "when_to_use": "Use structured problem framing before every single analytics task, whether it's a quick spreadsheet check or a major machine learning project. Do NOT dive straight into querying databases without knowing what decision the output will drive.", "code_example": "# Example Business Question Framework in Python comments\n# Business Goal: Reduce customer churn on our streaming app.\n# Question: Which subscription tier has the highest cancellation rate in the first 30 days?\n# Metric: Churn Rate = (Cancellations / Total Signups) * 100 grouped by Tier.\n\nprint('Question framed successfully. Ready for SQL/Pandas extraction.')", "youtube_recommendation": {"title": "How to Think Like a Data Analyst", "channel": "Alex The Analyst", "search_query": "Alex The Analyst how to think like a data analyst", "url": "https://www.youtube.com/results?search_query=Alex+The+Analyst+how+to+think+like+a+data+analyst"}, "key_takeaways": ["Never touch raw data until you have a clear, specific business question.", "Translate vague goals (e.g., 'improve sales') into specific questions (e.g., 'Which region had the lowest sales drop last quarter?').", "Ensure your analysis leads to a concrete, actionable business decision."]}, {"topic": "Spreadsheets (Excel/Sheets) Basics: Sorting, Filtering, Pivot Tables & VLOOKUP", "intuition": "<p>Think of a raw spreadsheet as a giant filing cabinet with thousands of receipts thrown inside. <b>Sorting<\/b> rearranges the cabinet from tallest to shortest or A to Z. <b>Filtering<\/b> is like putting on X-ray glasses to temporarily hide everything except the exact items you want to see (like only showing receipts from Tuesday).<\/p><p>A <b>Pivot Table<\/b> is a magical summarizer that groups and totals data in seconds (e.g., turning 10,000 individual store sales into total sales per city). <b>VLOOKUP<\/b> is your personal assistant who looks up an ID number in one table and instantly fetches the matching phone number or name from another table.<\/p>", "illustration_svg": "<svg viewBox='0 0 640 220' xmlns='http://www.w3.org/2000/svg'><rect width='640' height='220' fill='#eff6ff'/><g transform='translate(40,30)'><rect width='120' height='140' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='60' y='30' text-anchor='middle' font-weight='bold' font-size='13' fill='#1e293b'>Sorting<\/text><text x='60' y='75' text-anchor='middle' font-size='11' fill='#475569'>A to Z / High-Low<\/text><\/g><g transform='translate(180,30)'><rect width='120' height='140' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='60' y='30' text-anchor='middle' font-weight='bold' font-size='13' fill='#1e293b'>Filtering<\/text><text x='60' y='75' text-anchor='middle' font-size='11' fill='#475569'>Show specific rows<\/text><\/g><g transform='translate(320,30)'><rect width='120' height='140' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='60' y='30' text-anchor='middle' font-weight='bold' font-size='13' fill='#1e293b'>Pivot Table<\/text><text x='60' y='75' text-anchor='middle' font-size='11' fill='#475569'>Group & Summarize<\/text><\/g><g transform='translate(460,30)'><rect width='140' height='140' rx='6' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='70' y='30' text-anchor='middle' font-weight='bold' font-size='13' fill='#1e293b'>VLOOKUP<\/text><text x='70' y='75' text-anchor='middle' font-size='11' fill='#475569'>=VLOOKUP(id, table, 2)<\/text><\/g><\/svg>", "when_to_use": "Use spreadsheets for quick exploratory data analysis, ad-hoc reporting, and prototyping small datasets (under 100,000 rows). Do NOT use Excel for massive enterprise datasets with millions of rows; use SQL and Python instead.", "code_example": "# Excel VLOOKUP Formula Example:\n# =VLOOKUP(A2, Sheet2!A:B, 2, FALSE)\n# Explanation: Look up the value in cell A2 within Sheet2 columns A and B,\n# and return the corresponding value from the 2nd column with an exact match (FALSE).", "youtube_recommendation": {"title": "Excel Pivot Tables and VLOOKUP Tutorial", "channel": "Kevin Stratvert", "search_query": "Kevin Stratvert Excel tutorial vlookup pivot table", "url": "https://www.youtube.com/results?search_query=Kevin+Stratvert+Excel+tutorial+vlookup+pivot+table"}, "key_takeaways": ["Sorting and filtering allow you to quickly inspect subsets of data.", "Pivot tables let you aggregate large datasets without writing complex code.", "VLOOKUP connects information across different tables using a shared unique identifier."]}], "quiz": [{"tag": "Today's Topic", "skill": "Data Basics", "question": "Which of the following best classifies customer age (e.g., 22, 35, 48)?", "code": "", "options": ["Numerical data", "Categorical data", "Time-Series data", "Unstructured text"], "answer_index": 0, "explanation": "Age represents a measurable quantity where arithmetic operations (like finding the average age) are meaningful."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "What type of data is a customer's country of residence ('Canada', 'Germany', 'Japan')?", "code": "", "options": ["Numerical data", "Categorical data", "Time-Series data", "Continuous data"], "answer_index": 1, "explanation": "Country names represent distinct groups or labels, making them categorical data."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "Daily recorded stock market closing prices over a 5-year period is an example of what data type?", "code": "", "options": ["Categorical data", "Cross-sectional data", "Time-Series data", "Nominal data"], "answer_index": 2, "explanation": "Time-Series data tracks measurements sequentially across successive time intervals."}, {"tag": "Today's Topic", "skill": "Business Framing", "question": "Why should a data analyst frame a business question before opening any data tool?", "code": "", "options": ["To avoid spending time on irrelevant analysis and ensure actionable insights", "Because spreadsheet software requires a question to open", "To convert unstructured data into structured tables automatically", "It is a legal requirement for compliance"], "answer_index": 0, "explanation": "Framing questions first keeps your analysis focused on solving the specific business problem rather than exploring aimlessly."}, {"tag": "Today's Topic", "skill": "Business Framing", "question": "Which of the following is the best example of a well-framed analytics question?", "code": "", "options": ["Make our website better.", "Why are sales doing things?", "Which marketing channel had the highest customer acquisition cost last month?", "Can we get more data?"], "answer_index": 2, "explanation": "It is specific, measurable, and points directly to the metric and timeframe required for analysis."}, {"tag": "Today's Topic", "skill": "Excel", "question": "What is the primary purpose of a Pivot Table in spreadsheet software?", "code": "", "options": ["To check spelling errors", "To quickly summarize, group, and aggregate large amounts of data", "To encrypt sensitive passwords", "To permanently delete duplicate rows"], "answer_index": 1, "explanation": "Pivot tables are designed to aggregate and summarize multidimensional data effortlessly."}, {"tag": "Today's Topic", "skill": "Excel", "question": "In the formula '=VLOOKUP(105, A:C, 2, FALSE)', what does the 'FALSE' parameter specify?", "code": "", "options": ["An approximate match", "An exact match", "To search from bottom to top", "To ignore empty cells"], "answer_index": 1, "explanation": "FALSE instructs VLOOKUP to search for an exact match of the lookup value."}, {"tag": "Today's Topic", "skill": "Excel", "question": "If you apply a filter to a spreadsheet table, what happens to the rows that do not match your criteria?", "code": "", "options": ["They are permanently deleted", "They are moved to a new sheet", "They are temporarily hidden from view", "They are highlighted in red"], "answer_index": 2, "explanation": "Filtering temporarily hides rows that do not match the criteria without deleting them."}, {"tag": "Code Challenge", "skill": "Excel", "code": "=VLOOKUP(B2, Products!A:D, 3, FALSE)", "question": "Looking at this VLOOKUP formula, which column's data will be returned if a match is found?", "options": ["Column 1 (A)", "Column 2 (B)", "Column 3 (C)", "Column 4 (D)"], "answer_index": 2, "explanation": "The 3rd argument (3) specifies that the value from the 3rd column (Column C) of the lookup range should be returned."}, {"tag": "Today's Topic", "skill": "Data Basics", "question": "A customer ID number like 'ID-99281' contains numbers. Should you use it for mathematical calculations like finding the average ID?", "code": "", "options": ["Yes, because it has numbers", "No, because ID numbers act as categorical identifiers, not quantities", "Yes, if converted to floating-point numbers", "Only in pivot tables"], "answer_index": 1, "explanation": "Even though ID numbers contain digits, they serve as unique categorical labels rather than measurable quantities."}, {"tag": "Past Revision", "skill": "Data Basics", "question": "Which of the following best describes unstructured data?", "code": "", "options": ["Rows and columns in a SQL database", "A neatly formatted Excel CSV file", "Raw audio recordings, customer reviews, and PDF documents", "A pre-aggregated Pivot Table"], "answer_index": 2, "explanation": "Unstructured data lacks a predefined data model or schema, such as text, audio, and video."}, {"tag": "Past Revision", "skill": "Career Roadmap", "question": "What is the primary day-to-day focus of a Data Engineer compared to a Data Analyst?", "code": "", "options": ["Building and maintaining data pipelines and infrastructure", "Creating PowerPoint decks for executives", "Training deep learning neural networks", "Writing marketing copy"], "answer_index": 0, "explanation": "Data Engineers focus on building the architecture and pipelines that collect, clean, and store reliable data."}, {"tag": "Past Revision", "skill": "Career Roadmap", "question": "Who primarily builds predictive machine learning models to forecast future outcomes like customer churn?", "code": "", "options": ["Data Analyst", "Data Scientist", "UI/UX Designer", "DevOps Engineer"], "answer_index": 1, "explanation": "Data Scientists build advanced predictive models and machine learning algorithms."}, {"tag": "Past Revision", "skill": "Data Basics", "question": "Why is structured data much easier to query than unstructured data?", "code": "", "options": ["It takes up less storage space", "It is organized into predictable rows and columns with defined data types", "It doesn't require computers to read", "It is always error-free"], "answer_index": 1, "explanation": "Structured data adheres to a rigid schema of rows and columns, making it easily searchable by relational databases."}, {"tag": "Past Revision", "skill": "Career Roadmap", "question": "What is a core deliverable expected from a Data Analyst in their daily job?", "code": "", "options": ["Writing database storage engines in C++", "Translating business questions into dashboards, reports, and actionable insights", "Wiring network switches in the server room", "Managing company payroll"], "answer_index": 1, "explanation": "Data analysts bridge the gap between raw data and business decision-makers by creating reports, dashboards, and analyses."}]};
+document.getElementById("page-title").textContent = DATA.day_title + " (" + DATA.date + ")";
+document.getElementById("page-sub").textContent = DATA.level + " • 3 Topics • Mini-Project • " + DATA.quiz.length + "-Min Timed Quiz";
+document.getElementById("reg-link").href = DATA.register_url;
+
+const tabsEl = document.getElementById("tabs");
+const lessonView = document.getElementById("lesson-view");
+const practiceView = document.getElementById("practice-view");
+const quizView = document.getElementById("quiz-view");
+const dashView = document.getElementById("dash-view");
+const careerView = document.getElementById("career-view");
+
+DATA.lessons.forEach((l, i) => {
+  const b = document.createElement("button");
+  b.className = "tab-btn" + (i === 0 ? " active" : "");
+  b.textContent = "Topic " + (i + 1);
+  b.onclick = () => showLesson(i, b);
+  tabsEl.appendChild(b);
+});
+
+const pracTab = document.createElement("button");
+pracTab.className = "tab-btn";
+pracTab.textContent = "Precautions & Project";
+pracTab.onclick = () => showPractice(pracTab);
+tabsEl.appendChild(pracTab);
+
+const quizTab = document.createElement("button");
+quizTab.className = "tab-btn";
+quizTab.textContent = "Timed Quiz (" + DATA.quiz.length + " Qs)";
+quizTab.onclick = () => showQuizIntro(quizTab);
+tabsEl.appendChild(quizTab);
+
+const dashTab = document.createElement("button");
+dashTab.className = "tab-btn";
+dashTab.textContent = "My Dashboard";
+dashTab.onclick = () => showDashboard(dashTab);
+tabsEl.appendChild(dashTab);
+
+const careerTab = document.createElement("button");
+careerTab.className = "tab-btn";
+careerTab.textContent = "Career & Certs";
+careerTab.onclick = () => showCareer(careerTab);
+tabsEl.appendChild(careerTab);
+
+function setActive(btn) {
+  document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function hideAll() {
+  clearInterval(timerId);
+  [lessonView, practiceView, quizView, dashView, careerView].forEach(v => v.classList.add("hidden"));
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function showCareer(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  careerView.classList.remove("hidden");
+  const certs = DATA.career.mnc_certs.map(c => `
+    <div class="cert-card">
+      <div><strong>${c.name}</strong><br><span style="font-size:0.86rem;color:#475569;">${c.org} &bull; ${c.best_for}</span></div>
+      <a class="cert-link" href="${c.url}" target="_blank" rel="noopener">Explore &rarr;</a>
+    </div>`).join("");
+  const sims = DATA.career.forage_sims.map(s => `
+    <div class="cert-card">
+      <div><strong>${s.name}</strong><br><span style="font-size:0.86rem;color:#475569;">${s.org} &bull; ${s.duration}</span></div>
+      <a class="cert-link" style="background:#0f766e;" href="${s.url}" target="_blank" rel="noopener">Start Simulation &rarr;</a>
+    </div>`).join("");
+  careerView.innerHTML = `
+    <h2>Recommended MNC Certifications & Virtual Internships</h2>
+    <p style="color:#475569;">Quality beats quantity. Skip random certificates—focus only on globally recognized MNC credentials and short 3–4 hour virtual job simulations that strengthen your resume.</p>
+    <h3>Top MNC Certifications (Optional & Resume-Worthy)</h3>
+    ${certs}
+    <h3>Forage Virtual Job Simulations (3–4 Hours, Free)</h3>
+    ${sims}
+  `;
+}
+
+function getStats() {
+  try { return JSON.parse(localStorage.getItem("ds_portal_stats_v1")) || { history: [], skills: {} }; }
+  catch { return { history: [], skills: {} }; }
+}
+
+function saveAttempt(scoreVal, totalVal, sessionSkills) {
+  const stats = getStats();
+  stats.history.unshift({ date: DATA.date, day: DATA.day_title, score: scoreVal, total: totalVal, pct: Math.round((scoreVal / totalVal) * 100) });
+  Object.keys(sessionSkills).forEach(sk => {
+    if (!stats.skills[sk]) stats.skills[sk] = { correct: 0, total: 0 };
+    stats.skills[sk].correct += sessionSkills[sk].correct;
+    stats.skills[sk].total += sessionSkills[sk].total;
+  });
+  localStorage.setItem("ds_portal_stats_v1", JSON.stringify(stats));
+}
+
+function showDashboard(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  dashView.classList.remove("hidden");
+  const stats = getStats();
+  const totalSessions = stats.history.length;
+  const totalQs = stats.history.reduce((a, h) => a + h.total, 0);
+  const totalCorrect = stats.history.reduce((a, h) => a + h.score, 0);
+  const avgPct = totalQs ? Math.round((totalCorrect / totalQs) * 100) : 0;
+  const skillEntries = Object.entries(stats.skills).map(([name, s]) => ({ name, correct: s.correct, total: s.total, pct: Math.round((s.correct / s.total) * 100) })).sort((a, b) => a.pct - b.pct);
+  const weakSkills = skillEntries.filter(s => s.pct < 60);
+  const strongSkills = skillEntries.filter(s => s.pct >= 75);
+  const skillBars = skillEntries.length ? skillEntries.map(s => {
+    const cls = s.pct >= 75 ? "strong" : (s.pct >= 60 ? "mid" : "weak");
+    return `<div class="skill-row"><div class="skill-head"><span>${s.name}</span><span>${s.pct}% (${s.correct}/${s.total})</span></div><div class="bar-bg"><div class="bar-fill ${cls}" style="width:${s.pct}%"></div></div></div>`;
+  }).join("") : "<p>Complete your first timed quiz to see your skill breakdown here!</p>";
+  const histRows = stats.history.slice(0, 10).map(h => `<tr><td>${h.date}</td><td>${h.day}</td><td><strong>${h.score}/${h.total}</strong> (${h.pct}%)</td></tr>`).join("");
+  dashView.innerHTML = `
+    <h2>My Learning & Grip Dashboard</h2>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">${totalSessions}</div><div>Quizzes Completed</div></div>
+      <div class="stat-card"><div class="stat-num">${avgPct}%</div><div>Overall Grip</div></div>
+      <div class="stat-card"><div class="stat-num">${totalQs}</div><div>Questions Solved</div></div>
+    </div>
+    <h3>Strengths & Weaknesses</h3>
+    <p><strong>Strong Areas (75%+):</strong> ${strongSkills.length ? strongSkills.map(s => s.name).join(", ") : "Keep practicing!"}</p>
+    <p><strong>Needs Revision (&lt;60%):</strong> ${weakSkills.length ? weakSkills.map(s => s.name).join(", ") : "No weak areas yet!"}</p>
+    <div style="margin-top:14px;">${skillBars}</div>
+    <h3>Recent Quiz History</h3>
+    ${histRows ? `<table><tr><th>Date</th><th>Session</th><th>Score</th></tr>${histRows}</table>` : "<p>No attempts recorded yet.</p>"}
+    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="action-btn" onclick="exportStats()">Export Progress (JSON)</button>
+      <button class="action-btn" style="background:#64748b;" onclick="if(confirm('Reset all dashboard stats?')){localStorage.removeItem('ds_portal_stats_v1'); showDashboard();}">Reset Stats</button>
+    </div>`;
+}
+
+function exportStats() {
+  const blob = new Blob([localStorage.getItem("ds_portal_stats_v1") || "{}"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ds_learning_progress.json";
+  a.click();
+}
+
+function showLesson(idx, btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  lessonView.classList.remove("hidden");
+  const l = DATA.lessons[idx];
+  const yt = l.youtube_recommendation || {};
+  const nextIdx = idx + 1;
+  const nextLabel = idx < DATA.lessons.length - 1 ? `Next: Topic ${idx+2} &rarr;` : `Next: Precautions & Mini-Project &rarr;`;
+  lessonView.innerHTML = `
+    <span class="badge">Topic ${idx+1} of ${DATA.lessons.length}</span>
+    <h2>${l.topic}</h2>
+    <h3>Concept & Intuition (From Scratch)</h3>
+    <div>${l.intuition}</div>
+    ${l.illustration_svg ? `<h3>Visual Illustration</h3><div class="svg-box">${l.illustration_svg}</div>` : ""}
+    <h3>When to Use What (Real-World Use Cases)</h3>
+    <div>${l.when_to_use}</div>
+    <h3>Code / Example in Practice</h3>
+    <pre><code>${escapeHtml(l.code_example)}</code></pre>
+    ${yt.url ? `<div class="yt-box"><div><strong>Recommended Video:</strong> ${yt.title || l.topic}<br><span style="font-size:0.85rem;color:#64748b;">Channel: ${yt.channel || "Top Data Educators"}</span></div><a class="yt-btn" href="${yt.url}" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div>` : ""}
+    <h3>Key Takeaways</h3>
+    <ul>${l.key_takeaways.map(t => `<li>${t}</li>`).join("")}</ul>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${nextIdx}].click()">${nextLabel}</button>`;
+}
+
+function showPractice(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  practiceView.classList.remove("hidden");
+  const mp = DATA.mini_project || {};
+  practiceView.innerHTML = `
+    <h2>Zero-Experience Guide & Mini-Project</h2>
+    <div class="warn-box"><h3 style="margin-top:0;color:#b45309;">Precautions for Beginners (Zero Practical Experience)</h3><ul>${(DATA.beginner_precautions || []).map(p => `<li>${p}</li>`).join("")}</ul></div>
+    <div class="proj-box"><h3 style="margin-top:0;color:#15803d;">Today's Hands-On Mini-Project: ${mp.title || ""}</h3><p><strong>Goal:</strong> ${mp.goal || ""}</p><ol>${(mp.steps || []).map(s => `<li>${s}</li>`).join("")}</ol></div>
+    <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${DATA.lessons.length + 1}].click()">Start Timed Quiz &rarr;</button>`;
+}
+
+let qIdx = 0, score = 0, timeLeft = 60, timerId = null, answered = false, sessionSkills = {};
+
+function showQuizIntro(btn) {
+  hideAll();
+  if (btn) setActive(btn);
+  quizView.classList.remove("hidden");
+  quizView.innerHTML = `
+    <h2>Cumulative Timed Quiz (${DATA.quiz.length} Questions / ${DATA.quiz.length} Minutes)</h2>
+    <p>Covers today's 3 topics plus spaced-repetition revision from past days. Your results automatically update your Dashboard.</p>
+    <p><strong>Timer:</strong> 60 seconds per question.</p>
+    <button class="action-btn" onclick="startQuiz()">Start Quiz Now</button>`;
+}
+
+function startQuiz() { qIdx = 0; score = 0; sessionSkills = {}; renderQuestion(); }
+
+function renderQuestion() {
+  clearInterval(timerId);
+  if (qIdx >= DATA.quiz.length) {
+    saveAttempt(score, DATA.quiz.length, sessionSkills);
+    quizView.innerHTML = `
+      <h2>Quiz Complete!</h2>
+      <p style="font-size:1.3rem;font-weight:700;">Your Score: ${score} / ${DATA.quiz.length} (${Math.round(score/DATA.quiz.length*100)}%)</p>
+      <p>Your progress and skill strengths have been saved to your Dashboard.</p>
+      <button class="action-btn" onclick="document.querySelectorAll('.tab-btn')[${DATA.lessons.length + 2}].click()">View My Dashboard &rarr;</button>
+      <button class="action-btn" style="background:#64748b;margin-left:8px;" onclick="startQuiz()">Retake Quiz</button>`;
+    return;
+  }
+  answered = false; timeLeft = 60;
+  const q = DATA.quiz[qIdx];
+  quizView.innerHTML = `
+    <div id="tbar" class="timer-bar"><span>Question ${qIdx+1} / ${DATA.quiz.length}</span><span id="tval">Time Left: 60s</span></div>
+    <span class="badge">${q.tag} &bull; ${q.skill || "General"}</span>
+    <h3>${q.question}</h3>
+    ${q.code ? `<pre><code>${escapeHtml(q.code)}</code></pre>` : ""}
+    <div id="opts">${q.options.map((o, i) => `<button class="opt-btn" onclick="selectOpt(${i})">${o}</button>`).join("")}</div>
+    <div id="exp" class="exp-box"></div>
+    <button id="next-q" class="action-btn hidden" onclick="qIdx++; renderQuestion();">${qIdx === DATA.quiz.length - 1 ? "Finish & View Score" : "Next Question &rarr;"}</button>`;
+  timerId = setInterval(() => {
+    timeLeft--;
+    const tv = document.getElementById("tval"), tb = document.getElementById("tbar");
+    if (tv) tv.textContent = "Time Left: " + timeLeft + "s";
+    if (timeLeft <= 10 && tb) tb.classList.add("timer-danger");
+    if (timeLeft <= 0) { clearInterval(timerId); selectOpt(-1); }
+  }, 1000);
+}
+
+function selectOpt(chosen) {
+  if (answered) return;
+  answered = true; clearInterval(timerId);
+  const q = DATA.quiz[qIdx], sk = q.skill || "General";
+  if (!sessionSkills[sk]) sessionSkills[sk] = { correct: 0, total: 0 };
+  sessionSkills[sk].total++;
+  document.querySelectorAll(".opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.answer_index) b.classList.add("correct");
+    else if (i === chosen) b.classList.add("wrong");
+  });
+  if (chosen === q.answer_index) { score++; sessionSkills[sk].correct++; }
+  const exp = document.getElementById("exp");
+  exp.style.display = "block";
+  exp.innerHTML = (chosen === -1 ? "<strong>Time's up!</strong> " : "") + q.explanation;
+  document.getElementById("next-q").classList.remove("hidden");
+}
+
+showLesson(0);
+</script>
+</body>
+</html>
